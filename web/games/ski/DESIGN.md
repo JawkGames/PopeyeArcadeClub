@@ -1,0 +1,2 @@
+# ALPINE CUP
+30 handmade-seeded downhill slalom courses, 6 slopes, 6 final cups. Momentum-based edge carving and skier heading, tuck for speed, snowplow to slow down. Golden checkpoint medals and slalom gates. Terrain dips, ski jumps, snow rocks, fir trees, alpine gondolas and finish arch. Every course has a reachable path, increasing gate switchbacks and steepness. No original commercial course layouts. Separate Android/iOS IDs, 3 rewarded/interstitial formats each. No live-device claim.

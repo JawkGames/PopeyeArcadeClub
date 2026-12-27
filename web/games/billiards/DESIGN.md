@@ -1,0 +1,2 @@
+# HARBOR BILLIARDS
+30 original arcade pocket-billiards racks, six pool-hall themes. Genuine equal-mass ball collision and cushion rebounds, six physical pockets and pocketed-ball removal. Aim by drag or arrows, hold/release cue power, pocket all colored balls with a shot budget and scratch lives. Optional ball placement on lower stripe at cost of a stroke; spinach expands pockets briefly. Full campaign, progression, wardrobe, native ads.

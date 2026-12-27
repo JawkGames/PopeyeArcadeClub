@@ -1,0 +1,2 @@
+# Popeye Puck
+Original 3D harbor air-hockey tournament. Move a paddle on your half of the rink by direct drag or keyboard/virtual d-pad, strike a real sliding puck, aim shots into the opposing goal and block return shots. Thirty AI matches across six themed arcade tables, six champions, elastic puck collisions, wall reflection and goal openings. Spinach power shot and temporary acceleration, local saves, stars, wardrobe, rewarded extra-life continue. Shared original sailor model and original table props.

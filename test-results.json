@@ -1,0 +1,108 @@
+{
+  "passed": 20,
+  "total": 20,
+  "results": [
+    {
+      "game": "billiards",
+      "mode": "3d",
+      "ok": true
+    },
+    {
+      "game": "bowling",
+      "mode": "3d",
+      "ok": true
+    },
+    {
+      "game": "golf",
+      "mode": "2d",
+      "ok": true
+    },
+    {
+      "game": "darts",
+      "mode": "3d",
+      "ok": true
+    },
+    {
+      "game": "puck",
+      "mode": "3d",
+      "ok": true
+    },
+    {
+      "game": "volley",
+      "mode": "2d",
+      "ok": true
+    },
+    {
+      "game": "ski",
+      "mode": "3d",
+      "ok": true
+    },
+    {
+      "game": "rally",
+      "mode": "3d",
+      "ok": true
+    },
+    {
+      "game": "rapids",
+      "mode": "3d",
+      "ok": true
+    },
+    {
+      "game": "kite",
+      "mode": "3d",
+      "ok": true
+    },
+    {
+      "game": "pinball",
+      "mode": "3d",
+      "ok": true
+    },
+    {
+      "game": "mole",
+      "mode": "2d",
+      "ok": true
+    },
+    {
+      "game": "bumper",
+      "mode": "3d",
+      "ok": true
+    },
+    {
+      "game": "crane",
+      "mode": "3d",
+      "ok": true
+    },
+    {
+      "game": "lantern",
+      "mode": "3d",
+      "ok": true
+    },
+    {
+      "game": "mirror",
+      "mode": "3d",
+      "ok": true
+    },
+    {
+      "game": "switch",
+      "mode": "3d",
+      "ok": true
+    },
+    {
+      "game": "pipeline",
+      "mode": "3d",
+      "ok": true
+    },
+    {
+      "game": "snake",
+      "mode": "2d",
+      "ok": true
+    },
+    {
+      "game": "doku",
+      "mode": "2d",
+      "ok": true
+    }
+  ],
+  "entry_filter_language": true,
+  "small_and_desktop": true
+}

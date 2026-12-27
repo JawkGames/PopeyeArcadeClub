@@ -1,0 +1,2 @@
+# Popeye Crane
+Original 3D gantry crane cargo operation arcade. Move trolley left/right, raise/lower cable, toggle magnetic lift to pick up crates and place them precisely on matching platforms. Real damped cable sway, obstacle clearance, cargo sizes, timed missions and optional spinach stabilizer. Thirty original missions across six dock themes including six heavy cargo finales. Shared original sailor operator model, 3D industrial crane, cargo, truck and water scenery; local progress, upgrades and rewards.

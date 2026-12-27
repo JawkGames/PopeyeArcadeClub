@@ -1,0 +1,2 @@
+# HARBOR RALLY
+30 original point-to-point rally tracks through six regions, racing three AI opponents. Throttle, braking, steering response, traction/speed-dependent yaw, terrain curvature, momentum, rivals, collisions and collectible service tokens. Checkpoints, ranking, qualifying top two, drift score and spinach boost. Actual shared sailor in an original classic open-top rally buggy, custom 3D terrain, finish arches, different terrain materials. Full progression, local save, Android/iOS separate ads.

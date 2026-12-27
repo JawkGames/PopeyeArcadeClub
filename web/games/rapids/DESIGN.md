@@ -1,0 +1,2 @@
+# Popeye Rapids
+Original 3D whitewater river rescue arcade. Navigate a winding channel in a wooden rescue raft, paddle or brake against current, pass buoy gates, collect drifting cargo, avoid boulders and logs. Thirty hand-shaped procedural courses across six distinct biomes, six high-current finales, stars and outfit unlocks. Original river meshes, detailed reeds/rocks/trees/bridges, foam wakes, shared sailor hero. Separate native ads and true offline browser.

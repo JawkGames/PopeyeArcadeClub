@@ -1,0 +1,2 @@
+# HARBOR PINBALL CUP
+30 original nautical tables with six themes, progressively harder bumpers, gate targets, slingshots, variable field slope, ball launcher and two real articulated flippers. Rolling silver ball with timed collision physics and natural drain. Three balls, score and target count to qualify. Spinach doubles scoring and protects against one drain while active. Touch flippers, keyboard and plunger. Original layouts and assets. Native standalone Android/iOS projects and separate ad unit configurations.

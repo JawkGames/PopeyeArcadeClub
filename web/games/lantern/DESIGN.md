@@ -1,0 +1,2 @@
+# HARBOR OF SHADOWS
+30 unique perfect mazes with seeded loops. Collect golden compass relics and return to the exit. Lantern light illuminates nearby stone and attracts patrolling mechanical sentries; extinguish and recharge to sneak; spinach temporarily freezes guards. Relics recharge the lantern. All mazes reachable, with shortest path planning, dynamic guard detection and real collision. Original visuals, original routes, 1929 sailor shared model. Separate native Android and iOS AdMob and full campaign progression.

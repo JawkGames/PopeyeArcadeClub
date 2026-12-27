@@ -1,0 +1,2 @@
+# CARNIVAL DART CUP
+A safe toy suction-cup target sport, 30 stages and 6 carnival venues. Aim by drag or arrows, hold and release when the floating meter enters the gold zone. Moving targets, aim sway, charge timing and a fully animated toy dart determine ring score. Limited throws; score required to qualify. Spinach steadies aim and doubles points. Distinct original 3D booth and ring graphics, local progression and Android/iOS native monetization. No real-world weapon mechanics.

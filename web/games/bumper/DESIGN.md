@@ -1,0 +1,2 @@
+# Popeye Bumper
+Original 3D amusement harbor bumper-boat derby. Steer across a circular buoy arena, bump rival toy boats across the safety boundary, control momentum and avoid own ring-out. Spinach acceleration and resistance, lively elastic collisions, rival steering AI, six tournament locations and six heavy champion rounds, 30 complete matches. Distinct toy boats, rubber bumpers, actual shared sailor model, pier scenery, water ripple and wake. Nonviolent arcade sport.
