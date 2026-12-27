@@ -9,7 +9,10 @@
       "ok": true,
       "shared_sound": true,
       "direct_play": true,
-      "shared_ads": true
+      "shared_ads": true,
+      "shared_wallet": true,
+      "intro": true,
+      "shared_pause": true
     },
     {
       "game": "bowling",
@@ -18,7 +21,10 @@
       "ok": true,
       "shared_sound": true,
       "direct_play": true,
-      "shared_ads": true
+      "shared_ads": true,
+      "shared_wallet": true,
+      "intro": true,
+      "shared_pause": true
     },
     {
       "game": "golf",
@@ -27,7 +33,10 @@
       "ok": true,
       "shared_sound": true,
       "direct_play": true,
-      "shared_ads": true
+      "shared_ads": true,
+      "shared_wallet": true,
+      "intro": true,
+      "shared_pause": true
     },
     {
       "game": "darts",
@@ -36,7 +45,10 @@
       "ok": true,
       "shared_sound": true,
       "direct_play": true,
-      "shared_ads": true
+      "shared_ads": true,
+      "shared_wallet": true,
+      "intro": true,
+      "shared_pause": true
     },
     {
       "game": "puck",
@@ -45,7 +57,10 @@
       "ok": true,
       "shared_sound": true,
       "direct_play": true,
-      "shared_ads": true
+      "shared_ads": true,
+      "shared_wallet": true,
+      "intro": true,
+      "shared_pause": true
     },
     {
       "game": "volley",
@@ -54,7 +69,10 @@
       "ok": true,
       "shared_sound": true,
       "direct_play": true,
-      "shared_ads": true
+      "shared_ads": true,
+      "shared_wallet": true,
+      "intro": true,
+      "shared_pause": true
     },
     {
       "game": "ski",
@@ -63,7 +81,10 @@
       "ok": true,
       "shared_sound": true,
       "direct_play": true,
-      "shared_ads": true
+      "shared_ads": true,
+      "shared_wallet": true,
+      "intro": true,
+      "shared_pause": true
     },
     {
       "game": "rally",
@@ -72,7 +93,10 @@
       "ok": true,
       "shared_sound": true,
       "direct_play": true,
-      "shared_ads": true
+      "shared_ads": true,
+      "shared_wallet": true,
+      "intro": true,
+      "shared_pause": true
     },
     {
       "game": "rapids",
@@ -81,7 +105,10 @@
       "ok": true,
       "shared_sound": true,
       "direct_play": true,
-      "shared_ads": true
+      "shared_ads": true,
+      "shared_wallet": true,
+      "intro": true,
+      "shared_pause": true
     },
     {
       "game": "kite",
@@ -90,7 +117,10 @@
       "ok": true,
       "shared_sound": true,
       "direct_play": true,
-      "shared_ads": true
+      "shared_ads": true,
+      "shared_wallet": true,
+      "intro": true,
+      "shared_pause": true
     },
     {
       "game": "pinball",
@@ -99,7 +129,10 @@
       "ok": true,
       "shared_sound": true,
       "direct_play": true,
-      "shared_ads": true
+      "shared_ads": true,
+      "shared_wallet": true,
+      "intro": true,
+      "shared_pause": true
     },
     {
       "game": "mole",
@@ -108,7 +141,10 @@
       "ok": true,
       "shared_sound": true,
       "direct_play": true,
-      "shared_ads": true
+      "shared_ads": true,
+      "shared_wallet": true,
+      "intro": true,
+      "shared_pause": true
     },
     {
       "game": "bumper",
@@ -117,7 +153,10 @@
       "ok": true,
       "shared_sound": true,
       "direct_play": true,
-      "shared_ads": true
+      "shared_ads": true,
+      "shared_wallet": true,
+      "intro": true,
+      "shared_pause": true
     },
     {
       "game": "crane",
@@ -126,7 +165,10 @@
       "ok": true,
       "shared_sound": true,
       "direct_play": true,
-      "shared_ads": true
+      "shared_ads": true,
+      "shared_wallet": true,
+      "intro": true,
+      "shared_pause": true
     },
     {
       "game": "lantern",
@@ -135,7 +177,10 @@
       "ok": true,
       "shared_sound": true,
       "direct_play": true,
-      "shared_ads": true
+      "shared_ads": true,
+      "shared_wallet": true,
+      "intro": true,
+      "shared_pause": true
     },
     {
       "game": "mirror",
@@ -144,7 +189,10 @@
       "ok": true,
       "shared_sound": true,
       "direct_play": true,
-      "shared_ads": true
+      "shared_ads": true,
+      "shared_wallet": true,
+      "intro": true,
+      "shared_pause": true
     },
     {
       "game": "switch",
@@ -153,7 +201,10 @@
       "ok": true,
       "shared_sound": true,
       "direct_play": true,
-      "shared_ads": true
+      "shared_ads": true,
+      "shared_wallet": true,
+      "intro": true,
+      "shared_pause": true
     },
     {
       "game": "pipeline",
@@ -162,7 +213,10 @@
       "ok": true,
       "shared_sound": true,
       "direct_play": true,
-      "shared_ads": true
+      "shared_ads": true,
+      "shared_wallet": true,
+      "intro": true,
+      "shared_pause": true
     },
     {
       "game": "snake",
@@ -171,7 +225,10 @@
       "ok": true,
       "shared_sound": true,
       "direct_play": true,
-      "shared_ads": true
+      "shared_ads": true,
+      "shared_wallet": true,
+      "intro": true,
+      "shared_pause": true
     },
     {
       "game": "headball",
@@ -180,10 +237,14 @@
       "ok": true,
       "shared_sound": true,
       "direct_play": true,
-      "shared_ads": true
+      "shared_ads": true,
+      "shared_wallet": true,
+      "intro": true,
+      "shared_pause": true
     }
   ],
   "entry_filter_language": true,
   "small_and_desktop": true,
-  "common_ads_preview": true
+  "common_ads_preview": true,
+  "common_wallet_wardrobe": true
 }
