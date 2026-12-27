@@ -1,0 +1,222 @@
+[
+  {
+    "id": "billiards",
+    "repo": "PopeyeBilliards",
+    "sha": "a6fdc17b4604d28f1e7586b75aaea887cc543c48",
+    "en": "Billiards",
+    "tr": "Bilardo",
+    "category": "sport",
+    "mode": "3d",
+    "orientation": "portrait",
+    "entry": "index.html"
+  },
+  {
+    "id": "bowling",
+    "repo": "PopeyeBowling",
+    "sha": "68ead24271f7fc12dacd790cfa8a27bfa01561f0",
+    "en": "Bowling",
+    "tr": "Bowling",
+    "category": "sport",
+    "mode": "3d",
+    "orientation": "portrait",
+    "entry": "index.html"
+  },
+  {
+    "id": "golf",
+    "repo": "popeyegolf",
+    "sha": "bb5d29272012561a79173aa65c47411bac39d09f",
+    "en": "Mini Golf",
+    "tr": "Mini Golf",
+    "category": "sport",
+    "mode": "2d",
+    "orientation": "portrait",
+    "entry": "index.html"
+  },
+  {
+    "id": "darts",
+    "repo": "PopeyeDarts",
+    "sha": "04bd638b532000ef56021f6e3d6bc0fee419a789",
+    "en": "Darts",
+    "tr": "Dart",
+    "category": "sport",
+    "mode": "3d",
+    "orientation": "portrait",
+    "entry": "index.html"
+  },
+  {
+    "id": "puck",
+    "repo": "PopeyePuck",
+    "sha": "5c4e5e869295dbc667f1c969885bb4876290debf",
+    "en": "Air Hockey",
+    "tr": "Air Hockey",
+    "category": "sport",
+    "mode": "3d",
+    "orientation": "portrait",
+    "entry": "index.html"
+  },
+  {
+    "id": "volley",
+    "repo": "popeyevolley",
+    "sha": "323290c2fa0a1aeb4cb9f15ea2cac71429a5b8d0",
+    "en": "Volleyball",
+    "tr": "Voleybol",
+    "category": "sport",
+    "mode": "2d",
+    "orientation": "landscape",
+    "entry": "index.html"
+  },
+  {
+    "id": "ski",
+    "repo": "PopeyeSki",
+    "sha": "e5aa7923bc88eda9c8d0ab7ba3613d828dce16ed",
+    "en": "Ski",
+    "tr": "Kayak",
+    "category": "sport",
+    "mode": "3d",
+    "orientation": "portrait",
+    "entry": "index.html"
+  },
+  {
+    "id": "rally",
+    "repo": "PopeyeRally",
+    "sha": "b938f7ef3728e9c9fc47743a479072af33f7de7c",
+    "en": "Rally",
+    "tr": "Ralli",
+    "category": "sport",
+    "mode": "3d",
+    "orientation": "portrait",
+    "entry": "index.html"
+  },
+  {
+    "id": "rapids",
+    "repo": "PopeyeRapids",
+    "sha": "899224473358b24ebeb39b5f243e1a867b113f36",
+    "en": "Rafting",
+    "tr": "Rafting",
+    "category": "sport",
+    "mode": "3d",
+    "orientation": "portrait",
+    "entry": "index.html"
+  },
+  {
+    "id": "kite",
+    "repo": "PopeyeKite",
+    "sha": "0a930a83f649a96f137874d4f35ea0bc88a04863",
+    "en": "Kite",
+    "tr": "Uçurtma",
+    "category": "sport",
+    "mode": "3d",
+    "orientation": "portrait",
+    "entry": "index.html"
+  },
+  {
+    "id": "pinball",
+    "repo": "PopeyePinball",
+    "sha": "f119beb230da4682dd9c5dd9a0291f8a98ea15b8",
+    "en": "Pinball",
+    "tr": "Pinball",
+    "category": "arcade",
+    "mode": "3d",
+    "orientation": "portrait",
+    "entry": "index.html"
+  },
+  {
+    "id": "mole",
+    "repo": "popeyemole",
+    "sha": "badb225375a33f39557778130f8316654cb05a39",
+    "en": "Whack-a-Mole",
+    "tr": "Köstebek",
+    "category": "arcade",
+    "mode": "2d",
+    "orientation": "landscape",
+    "entry": "index.html"
+  },
+  {
+    "id": "bumper",
+    "repo": "PopeyeBumper",
+    "sha": "7f9c6f0327c0be8ad789e8463dcda7132e72e5ea",
+    "en": "Bumper Boats",
+    "tr": "Çarpışan Tekneler",
+    "category": "arcade",
+    "mode": "3d",
+    "orientation": "portrait",
+    "entry": "index.html"
+  },
+  {
+    "id": "crane",
+    "repo": "PopeyeCrane",
+    "sha": "12b6e2db772ecabd374ea57a0cdbfec577718228",
+    "en": "Cargo Crane",
+    "tr": "Vinç",
+    "category": "arcade",
+    "mode": "3d",
+    "orientation": "portrait",
+    "entry": "index.html"
+  },
+  {
+    "id": "lantern",
+    "repo": "PopeyeLantern",
+    "sha": "3e7a6745fd0bb113671d530dff2be1ecb6919f14",
+    "en": "Lantern Maze",
+    "tr": "Fenerli Labirent",
+    "category": "puzzle",
+    "mode": "3d",
+    "orientation": "portrait",
+    "entry": "index.html"
+  },
+  {
+    "id": "mirror",
+    "repo": "PopeyeMirror",
+    "sha": "c9a0d4bc717f52353b2937c784f414c82bdf3f03",
+    "en": "Mirror",
+    "tr": "Ayna",
+    "category": "puzzle",
+    "mode": "3d",
+    "orientation": "portrait",
+    "entry": "index.html"
+  },
+  {
+    "id": "switch",
+    "repo": "PopeyeSwitch",
+    "sha": "6b2b625f36d31d0b5d69d2467426e77a7d5c195b",
+    "en": "Switch",
+    "tr": "Anahtar",
+    "category": "puzzle",
+    "mode": "3d",
+    "orientation": "portrait",
+    "entry": "index.html"
+  },
+  {
+    "id": "pipeline",
+    "repo": "PopeyePipeline",
+    "sha": "681b7a8c81b34e30469927f351dfdd8412a0b723",
+    "en": "Pipeline",
+    "tr": "Boru Bulmacası",
+    "category": "puzzle",
+    "mode": "3d",
+    "orientation": "portrait",
+    "entry": "index.html"
+  },
+  {
+    "id": "snake",
+    "repo": "popeyesnake",
+    "sha": "7f5871fe40371c161d63b1cf3fbd48add21e0834",
+    "en": "Snake",
+    "tr": "Yılan",
+    "category": "arcade",
+    "mode": "2d",
+    "orientation": "landscape",
+    "entry": "index.html"
+  },
+  {
+    "id": "doku",
+    "repo": "popeyedoku",
+    "sha": "4801a0ef190c708d4ab770b2d12c8399a4b9f001",
+    "en": "Doku",
+    "tr": "Doku",
+    "category": "puzzle",
+    "mode": "2d",
+    "orientation": "portrait",
+    "entry": "index.html"
+  }
+]

@@ -1,0 +1,47 @@
+name: Assemble and verify collection
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'sources.json'
+      - 'tools/import_games.py'
+      - 'tools/test_collection.py'
+      - '.github/workflows/collection.yml'
+      - 'web/index.html'
+      - 'web/app.js'
+      - 'web/bridge.js'
+permissions:
+  contents: write
+concurrency:
+  group: collection-assembly
+  cancel-in-progress: false
+jobs:
+  assemble:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import pinned standalone game runtime
+        run: python3 tools/import_games.py
+      - name: Install browser checks
+        run: |
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium
+      - name: Verify all 20 games and collection UI
+        run: python3 tools/test_collection.py
+      - name: Save test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: collection-test-results
+          path: test-results.json
+      - name: Commit independent game copies after passing checks
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/games test-results.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Vendor 20 pinned games and verify independent collection [skip ci]"
+            git push origin HEAD:main
+          fi
