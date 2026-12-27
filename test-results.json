@@ -8,7 +8,8 @@
       "source_mode": "3d",
       "ok": true,
       "shared_sound": true,
-      "direct_play": true
+      "direct_play": true,
+      "shared_ads": true
     },
     {
       "game": "bowling",
@@ -16,7 +17,8 @@
       "source_mode": "3d",
       "ok": true,
       "shared_sound": true,
-      "direct_play": true
+      "direct_play": true,
+      "shared_ads": true
     },
     {
       "game": "golf",
@@ -24,7 +26,8 @@
       "source_mode": "2d",
       "ok": true,
       "shared_sound": true,
-      "direct_play": true
+      "direct_play": true,
+      "shared_ads": true
     },
     {
       "game": "darts",
@@ -32,7 +35,8 @@
       "source_mode": "3d",
       "ok": true,
       "shared_sound": true,
-      "direct_play": true
+      "direct_play": true,
+      "shared_ads": true
     },
     {
       "game": "puck",
@@ -40,7 +44,8 @@
       "source_mode": "3d",
       "ok": true,
       "shared_sound": true,
-      "direct_play": true
+      "direct_play": true,
+      "shared_ads": true
     },
     {
       "game": "volley",
@@ -48,7 +53,8 @@
       "source_mode": "2d",
       "ok": true,
       "shared_sound": true,
-      "direct_play": true
+      "direct_play": true,
+      "shared_ads": true
     },
     {
       "game": "ski",
@@ -56,7 +62,8 @@
       "source_mode": "3d",
       "ok": true,
       "shared_sound": true,
-      "direct_play": true
+      "direct_play": true,
+      "shared_ads": true
     },
     {
       "game": "rally",
@@ -64,7 +71,8 @@
       "source_mode": "3d",
       "ok": true,
       "shared_sound": true,
-      "direct_play": true
+      "direct_play": true,
+      "shared_ads": true
     },
     {
       "game": "rapids",
@@ -72,7 +80,8 @@
       "source_mode": "3d",
       "ok": true,
       "shared_sound": true,
-      "direct_play": true
+      "direct_play": true,
+      "shared_ads": true
     },
     {
       "game": "kite",
@@ -80,7 +89,8 @@
       "source_mode": "3d",
       "ok": true,
       "shared_sound": true,
-      "direct_play": true
+      "direct_play": true,
+      "shared_ads": true
     },
     {
       "game": "pinball",
@@ -88,7 +98,8 @@
       "source_mode": "3d",
       "ok": true,
       "shared_sound": true,
-      "direct_play": true
+      "direct_play": true,
+      "shared_ads": true
     },
     {
       "game": "mole",
@@ -96,7 +107,8 @@
       "source_mode": "2d",
       "ok": true,
       "shared_sound": true,
-      "direct_play": true
+      "direct_play": true,
+      "shared_ads": true
     },
     {
       "game": "bumper",
@@ -104,7 +116,8 @@
       "source_mode": "3d",
       "ok": true,
       "shared_sound": true,
-      "direct_play": true
+      "direct_play": true,
+      "shared_ads": true
     },
     {
       "game": "crane",
@@ -112,7 +125,8 @@
       "source_mode": "3d",
       "ok": true,
       "shared_sound": true,
-      "direct_play": true
+      "direct_play": true,
+      "shared_ads": true
     },
     {
       "game": "lantern",
@@ -120,7 +134,8 @@
       "source_mode": "3d",
       "ok": true,
       "shared_sound": true,
-      "direct_play": true
+      "direct_play": true,
+      "shared_ads": true
     },
     {
       "game": "mirror",
@@ -128,7 +143,8 @@
       "source_mode": "3d",
       "ok": true,
       "shared_sound": true,
-      "direct_play": true
+      "direct_play": true,
+      "shared_ads": true
     },
     {
       "game": "switch",
@@ -136,7 +152,8 @@
       "source_mode": "3d",
       "ok": true,
       "shared_sound": true,
-      "direct_play": true
+      "direct_play": true,
+      "shared_ads": true
     },
     {
       "game": "pipeline",
@@ -144,7 +161,8 @@
       "source_mode": "3d",
       "ok": true,
       "shared_sound": true,
-      "direct_play": true
+      "direct_play": true,
+      "shared_ads": true
     },
     {
       "game": "snake",
@@ -152,17 +170,20 @@
       "source_mode": "2d",
       "ok": true,
       "shared_sound": true,
-      "direct_play": true
+      "direct_play": true,
+      "shared_ads": true
     },
     {
-      "game": "doku",
+      "game": "headball",
       "mode": "3d",
-      "source_mode": "2d",
+      "source_mode": "3d",
       "ok": true,
       "shared_sound": true,
-      "direct_play": true
+      "direct_play": true,
+      "shared_ads": true
     }
   ],
   "entry_filter_language": true,
-  "small_and_desktop": true
+  "small_and_desktop": true,
+  "common_ads_preview": true
 }

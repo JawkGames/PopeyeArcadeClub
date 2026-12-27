@@ -3,6 +3,7 @@
 
 export const platform = {
   isNativeApp() {
+    if(window.Club?.enabled)return !!window.Club.ads.native();
     const cap = window.Capacitor;
     return Boolean(
       cap &&
