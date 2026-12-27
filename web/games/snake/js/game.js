@@ -235,7 +235,7 @@ export class GameScene extends Phaser.Scene {
     if (!this.spec) return;
     const live = this.state === 'intro' || this.state === 'play' || this.state === 'dying' || this.state === 'clearing';
     if (live) this.tick(dt);
-    this.draw(dt);
+    this.draw(dt);if(this.club3d)this.club3d.draw(dt);
   }
 
   tick(dt) {

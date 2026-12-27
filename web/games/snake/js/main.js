@@ -1,3 +1,4 @@
+import { Snake3D, loadRig } from "../../../club3d/world.js";
 // Ekranlar, menüler, HUD, kaydırma kontrolü ve açılış (yükleme) ekranı.
 import { platform } from './platform.js';
 import { ads } from './ads.js';
@@ -148,6 +149,7 @@ function tipFor(stage) {
 }
 
 function display(state) {
+  if(state==='menu'&&window.Club?.enabled&&window.Club.started){window.Club.exit();return;}
   const home = state === 'menu';
   $('match').hidden = home;
   $('home').hidden = !home;
@@ -359,7 +361,10 @@ async function boot() {
         scene = s;
         window.__scene = s;
         $('tools').hidden = false;
-        display('menu');
+        if(window.Club?.enabled){
+          window.Club.bind({sound:m=>{save.settings.musicOff=m>=1;save.settings.muted=m===2;audio.applyVolumes();save.touch();},unlock:()=>audio.unlock(),status:()=>({sound:audio.soundState,state:s.state,three:!!s.club3d})});save.settings.lang=window.Club.settings.language==='tr'?'tr':'en';
+          loadRig().then(async()=>{await loc.setLanguage(save.settings.lang);words();const three=new Snake3D(s,document.getElementById('board'));s.club3d=three;s.start();window.Club.ready();}).catch(e=>window.Club.error(e));
+        }else display('menu');
         ads.init(audio);
       },
     }),

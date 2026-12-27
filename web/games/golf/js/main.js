@@ -1,3 +1,5 @@
+import {pose as moverPose,moverGeom,zoneShape} from './physics.js';
+import { Golf3D, loadRig } from "../../../club3d/world.js";
 // Popeye Golf: sahne, akış, kontroller, kamera, arayüz.
 import { C, AD_CONFIG } from './config.js';
 import { HOLES, COURSES } from './holes.js';
@@ -43,6 +45,7 @@ const total = (g) => g.scores.reduce((s, x, i) => (x == null ? s : s + x - HOLES
 const fmt = (n) => (n > 0 ? '+' + n : n === 0 ? 'E' : String(n));
 const clamp = (x, a, b) => (x < a ? a : x > b ? b : x);
 function change(m) {
+  if(m==='menu'&&window.Club?.enabled&&window.Club.started){window.Club.exit();return;}
   mode = m;
   buttons.length = 0;
   pointers.clear();
@@ -465,7 +468,7 @@ function button(x, y, w, h, label, fn, tone = 'blue', size = 30) {
   if (label) v.text(label, x, y + 1, size, '#fffcef', w - 16);
   buttons.push({ x, y, w, h: h + 6, fn });
 }
-function toolbar(y) {
+function toolbar(y) {if(window.Club?.enabled)return;
   button(660, y, 66, 58, ['♫', '♪', '×'][audio.mode], () => audio.cycle(), 'blue', 32);
   if (audio.mode === 1) v.box(660, y, 40, 4, '#ff6a5a', '', 2);
   if (web) {
@@ -788,7 +791,7 @@ function tick(ms) {
   else if (mode === 'card') card();
   else {
     v.camera(cam);
-    v.world(game, clock);
+    if(window.Club?.enabled&&v.club3d){v.club3d.draw(game,cam,clock,v.c);v.c.save();v.c.setTransform(cam.z,0,0,cam.z,v.ox,v.oy);if(game.aim)v.aimLine(game);v.effects(0);v.c.restore();}else v.world(game, clock);
     hud();
     if (mode === 'pause') {
       buttons.length = 0;
@@ -816,6 +819,11 @@ class Course extends Phaser.Scene {
     cover = this.textures.get('cover').getSourceImage();
     this.game.events.on('postrender', () => tick(this.game.loop.delta));
     bind();
+    if(window.Club?.enabled){
+      window.Club.bind({sound:m=>{audio.mode=m;save('sound',m);if(audio.music)audio.music.gain.value=m?0:.22;if(audio.fx)audio.fx.gain.value=m===2?0:1;},unlock:()=>audio.init(),status:()=>({sound:audio.mode,state:mode,three:!!v.club3d})});
+      select(window.Club.settings.language==='tr'?'tr':'en');
+      loadRig().then(()=>{v.club3d=new Golf3D(W,Hs,{pose:moverPose,moverGeom,zoneShape});startCourse(Math.max(0,Math.min(3,unlocked-1)));window.Club.ready()}).catch(e=>window.Club.error(e));
+    }
     ads.init(audio);
     setTimeout(() => document.getElementById('load')?.remove(), 250);
   }

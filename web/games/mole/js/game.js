@@ -618,7 +618,7 @@ export class GameScene extends Phaser.Scene {
     const dt = Math.min(0.05, delta / 1000);
     if (['play', 'intro', 'dying', 'clearing'].includes(this.state)) this.tick(dt);
     else this.fxTick(dt);
-    if (this.info) this.draw(dt);
+    if (this.info) {this.draw(dt);if(this.club3d)this.club3d.draw(dt);}
   }
   tick(dt) {
     this.fxTick(dt);

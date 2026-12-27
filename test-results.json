@@ -5,102 +5,162 @@
     {
       "game": "billiards",
       "mode": "3d",
-      "ok": true
+      "source_mode": "3d",
+      "ok": true,
+      "shared_sound": true,
+      "direct_play": true
     },
     {
       "game": "bowling",
       "mode": "3d",
-      "ok": true
+      "source_mode": "3d",
+      "ok": true,
+      "shared_sound": true,
+      "direct_play": true
     },
     {
       "game": "golf",
-      "mode": "2d",
-      "ok": true
+      "mode": "3d",
+      "source_mode": "2d",
+      "ok": true,
+      "shared_sound": true,
+      "direct_play": true
     },
     {
       "game": "darts",
       "mode": "3d",
-      "ok": true
+      "source_mode": "3d",
+      "ok": true,
+      "shared_sound": true,
+      "direct_play": true
     },
     {
       "game": "puck",
       "mode": "3d",
-      "ok": true
+      "source_mode": "3d",
+      "ok": true,
+      "shared_sound": true,
+      "direct_play": true
     },
     {
       "game": "volley",
-      "mode": "2d",
-      "ok": true
+      "mode": "3d",
+      "source_mode": "2d",
+      "ok": true,
+      "shared_sound": true,
+      "direct_play": true
     },
     {
       "game": "ski",
       "mode": "3d",
-      "ok": true
+      "source_mode": "3d",
+      "ok": true,
+      "shared_sound": true,
+      "direct_play": true
     },
     {
       "game": "rally",
       "mode": "3d",
-      "ok": true
+      "source_mode": "3d",
+      "ok": true,
+      "shared_sound": true,
+      "direct_play": true
     },
     {
       "game": "rapids",
       "mode": "3d",
-      "ok": true
+      "source_mode": "3d",
+      "ok": true,
+      "shared_sound": true,
+      "direct_play": true
     },
     {
       "game": "kite",
       "mode": "3d",
-      "ok": true
+      "source_mode": "3d",
+      "ok": true,
+      "shared_sound": true,
+      "direct_play": true
     },
     {
       "game": "pinball",
       "mode": "3d",
-      "ok": true
+      "source_mode": "3d",
+      "ok": true,
+      "shared_sound": true,
+      "direct_play": true
     },
     {
       "game": "mole",
-      "mode": "2d",
-      "ok": true
+      "mode": "3d",
+      "source_mode": "2d",
+      "ok": true,
+      "shared_sound": true,
+      "direct_play": true
     },
     {
       "game": "bumper",
       "mode": "3d",
-      "ok": true
+      "source_mode": "3d",
+      "ok": true,
+      "shared_sound": true,
+      "direct_play": true
     },
     {
       "game": "crane",
       "mode": "3d",
-      "ok": true
+      "source_mode": "3d",
+      "ok": true,
+      "shared_sound": true,
+      "direct_play": true
     },
     {
       "game": "lantern",
       "mode": "3d",
-      "ok": true
+      "source_mode": "3d",
+      "ok": true,
+      "shared_sound": true,
+      "direct_play": true
     },
     {
       "game": "mirror",
       "mode": "3d",
-      "ok": true
+      "source_mode": "3d",
+      "ok": true,
+      "shared_sound": true,
+      "direct_play": true
     },
     {
       "game": "switch",
       "mode": "3d",
-      "ok": true
+      "source_mode": "3d",
+      "ok": true,
+      "shared_sound": true,
+      "direct_play": true
     },
     {
       "game": "pipeline",
       "mode": "3d",
-      "ok": true
+      "source_mode": "3d",
+      "ok": true,
+      "shared_sound": true,
+      "direct_play": true
     },
     {
       "game": "snake",
-      "mode": "2d",
-      "ok": true
+      "mode": "3d",
+      "source_mode": "2d",
+      "ok": true,
+      "shared_sound": true,
+      "direct_play": true
     },
     {
       "game": "doku",
-      "mode": "2d",
-      "ok": true
+      "mode": "3d",
+      "source_mode": "2d",
+      "ok": true,
+      "shared_sound": true,
+      "direct_play": true
     }
   ],
   "entry_filter_language": true,

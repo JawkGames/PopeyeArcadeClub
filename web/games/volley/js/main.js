@@ -1,3 +1,4 @@
+import { Volley3D, loadRig } from "../../../club3d/world.js";
 // Popeye Volley: akış, kontroller (düğme / dokunmatik takip, klavye), ekranlar, reklamlar.
 import { C } from './config.js';
 import { G, STEP, newWorld, step, matchPoint, resetServe } from './physics.js';
@@ -45,6 +46,7 @@ let ctrl = read('ctrl', 'buttons');
 let tutorial = read('tut', '0') !== '1';
 let pick2 = Math.min(RIVALS.length-1,safeIndex(+read('p2', 0)));
 function change(m) {
+  if(m==='menu'&&window.Club?.enabled&&window.Club.started){window.Club.exit();return;}
   mode = m;
   buttons.length = 0;
   error = 0;
@@ -426,7 +428,7 @@ function button(x, y, w, h, label, fn, tone = 'blue', size = 30) {
   buttons.push({ x, y, w, h: h + 6, fn });
 }
 function openLanguage(from){langBack=from;change('language');}
-function toolbar(y) {
+function toolbar(y) {if(window.Club?.enabled)return;
   button(W-48,y,68,58,['🔊','♪','×'][audio.mode],()=>audio.cycle(),'blue',32);
   if (audio.mode === 1) v.box(W-48,y,40,4,'#ff6a5a','',2);
   if(web) button(W-48,y+68,68,58,'⛶',full,'blue',32);
@@ -442,6 +444,7 @@ function wallet(x,y){v.box(x,y,178,48,'#123d5b','#ffe79f',24);v.text('◉ '+prog
 function adText(){return ads.webTest?'TEST · '+t.ad:t.ad;}
 async function reward(fn){if(ads.busy)return false;const ok=await ads.showRewarded();if(ok){fn();return true;}error=clock+2;return false;}
 function drawGame(g) {
+  if(window.Club?.enabled&&v.club3d){v.club3d.draw(g,clock,v.c);return;}
   const c = v.c;
   c.save();
   if (v.shake > 0) c.translate((Math.random() - 0.5) * v.shake * 30, (Math.random() - 0.5) * v.shake * 20);
@@ -820,6 +823,7 @@ class Beach extends Phaser.Scene {
     THEMES.forEach((_, i) => v.background(i));
     this.game.events.on('postrender', () => tick(this.game.loop.delta));
     bind();
+    if(window.Club?.enabled){window.Club.bind({sound:m=>{audio.mode=m;save('sound',m);audio.sync();},unlock:()=>audio.init(),status:()=>({sound:audio.mode,state:mode,three:!!v.club3d})});select(window.Club.settings.language==='tr'?'tr':'en');loadRig().then(()=>{v.club3d=new Volley3D(W,H);startGame('tour',beaten);window.Club.ready()}).catch(e=>window.Club.error(e));}
     ads.init(audio);
     setTimeout(() => document.getElementById('load')?.remove(), 250);
   }
