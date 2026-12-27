@@ -1,10 +1,11 @@
 // Shared renderer entry: real 3-D rig and Three.js (bundled alongside world.js).
 import * as T from 'three';
 import {Hero} from './rig/view/hero.js';
-import {loadRig} from './world.js';
+import {loadRig,harborWater} from './world.js';
+import {decorateHarbor} from './club-decor.js';
 const PI=Math.PI;
 const mat=(color,roughness=.55,metalness=0)=>new T.MeshStandardMaterial({color,roughness,metalness});
-const M={grass:mat('#369759'),lightGrass:mat('#4aac66'),white:mat('#fffbe9'),net:mat('#e5f4ef'),wood:mat('#9b633b'),edge:mat('#4f754c'),navy:mat('#163b5a'),blue:mat('#21a7ce'),red:mat('#e46042'),gold:mat('#ffd162',.37,.28),sea:mat('#29adc5'),skin:mat('#dfa16a'),hair:mat('#443026'),black:mat('#1e2a38'),ball:mat('#fffdf1'),darkball:mat('#172e42'),iron:mat('#90b6ce',.38,.3)};
+const M={grass:mat('#20ac51',.67),lightGrass:mat('#40c763',.74),white:mat('#fffbe9'),net:mat('#e5f4ef'),wood:mat('#c78445',.64),edge:mat('#1e7b66'),navy:mat('#13527d'),blue:mat('#03b7dd'),red:mat('#f34b43'),gold:mat('#ffd162',.31,.30),sea:mat('#05b2ce'),skin:mat('#f2af75'),hair:mat('#443026'),black:mat('#1e2a38'),ball:mat('#fffdf1',.36),darkball:mat('#172e42'),iron:mat('#90b6ce',.38,.3)};
 const boxG=new T.BoxGeometry(1,1,1),sphereG=new T.SphereGeometry(1,24,16),cylG=new T.CylinderGeometry(1,1,1,18);
 function group(parent,x=0,y=0,z=0){const n=new T.Group();parent.add(n);n.position.set(x,y,z);return n}
 function mesh(parent,g,m,x=0,y=0,z=0){const n=new T.Mesh(g,m);parent.add(n);n.position.set(x,y,z);n.castShadow=true;n.receiveShadow=true;return n}
@@ -36,22 +37,30 @@ function goal(parent,side){const g=group(parent),x=side*550,back=x+side*90,H=215
 export class HeadballView{
  static async create(host){await loadRig();return new HeadballView(host)}
  constructor(host){this.host=host;this.scene=new T.Scene();this.scene.background=new T.Color('#92dcef');this.camera=new T.OrthographicCamera(-690,690,388,-388,1,5000);this.camera.position.set(0,425,1460);this.camera.lookAt(0,270,0);
- this.r=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:true});this.r.setPixelRatio(Math.min(1.6,devicePixelRatio||1));this.r.setSize(1280,720,false);this.r.outputColorSpace=T.SRGBColorSpace;this.r.toneMapping=T.ACESFilmicToneMapping;this.r.toneMappingExposure=1.17;this.r.shadowMap.enabled=true;this.r.shadowMap.type=T.PCFSoftShadowMap;host.append(this.r.domElement);
- this.scene.add(new T.HemisphereLight('#fff2dc','#458483',2.2));let sun=new T.DirectionalLight('#fff1d9',2.65);sun.position.set(-450,950,600);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-770,right:770,top:680,bottom:-680,near:1,far:2500});sun.shadow.normalBias=.7;this.scene.add(sun);
+ this.r=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:true});this.r.setPixelRatio(Math.min(1.6,devicePixelRatio||1));this.r.setSize(1280,720,false);this.r.outputColorSpace=T.SRGBColorSpace;this.r.toneMapping=T.NeutralToneMapping;this.r.toneMappingExposure=1.02;this.r.shadowMap.enabled=true;this.r.shadowMap.type=T.PCFSoftShadowMap;host.append(this.r.domElement);
+ this.scene.add(new T.HemisphereLight('#fff6dc','#3694a6',1.25));let sun=new T.DirectionalLight('#fff0d2',2.25);sun.position.set(-450,950,600);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-770,right:770,top:680,bottom:-680,near:1,far:2500});sun.shadow.normalBias=.7;this.scene.add(sun);
  this.bg=group(this.scene);this.fx=group(this.scene);this.hero=new Hero('sailor');this.hero.root.scale.setScalar(200/2.1);this.scene.add(this.hero.root);this.rival=rival(this.scene);this.ball=football(this.scene);this.confetti=[];this.last=-1;
  this.coast=new T.TextureLoader().load(new URL('../games/volley/assets/coast.webp',import.meta.url).href);this.coast.colorSpace=T.SRGBColorSpace;this.build(1);window.addEventListener('pagehide',()=>this.dispose(),{once:true});
  }
- build(level){this.last=level;for(const c of [...this.bg.children])this.bg.remove(c);let p=this.bg;box(p,0,-22,0,1390,42,555,M.edge);box(p,0,-5,0,1365,10,545,M.grass);
+ build(level){this.last=level;for(const c of [...this.bg.children]){c.traverse(o=>{if(o.userData.clubDecor)o.dispose?.()});this.bg.remove(c)}let p=this.bg;box(p,0,-22,0,1390,42,555,M.edge);box(p,0,-5,0,1365,10,545,M.grass);
  for(let i=0;i<12;i++)box(p,-550+(i+.5)*1100/12,.25,0,1100/12,.5,400,i%2?M.lightGrass:M.grass);
  for(const z of [-198,198])box(p,0,1,z,1100,2,4,M.white);for(const x of [-550,0,550])box(p,x,1,0,4,2,396,M.white);
  const ring=mesh(p,new T.TorusGeometry(98,2,8,48),M.white,0,2,0);ring.rotation.x=PI/2;cyl(p,0,2,0,4,2,M.white);
  for(const s of [-1,1]){for(let z of [-130,130])box(p,s*465,1.5,z,170,2,4,M.white);box(p,s*380,1.5,0,4,2,260,M.white);goal(p,s)}
- box(p,0,-27,-450,2000,35,600,M.sea);
+ harborWater(p,0,-29,-140,2400,1400,level+91);
  const coast=mesh(p,new T.PlaneGeometry(2160,1240),new T.MeshBasicMaterial({map:this.coast,transparent:true,depthWrite:false}),0,410,-720);coast.castShadow=false;coast.receiveShadow=false;
  // Maritime rail, colored pennants and timing-board frame behind pitch.
  for(let x=-640;x<=640;x+=80){cyl(p,x,23,-260,5,46,M.wood);cyl(p,x,47,-260,7,5,M.gold);if(x<640)beam(p,[x,39,-260],[x+80,39,-260],3,M.white)}
  for(const s of [-1,1]){let x=s*655;cyl(p,x,163,-225,5,326,M.iron);const f=box(p,x+s*37,300,-225,74,45,4,s===-1?M.blue:M.red);f.rotation.y=s*.13}
- this.scene.background.set(['#8dd9eb','#9be2ee','#f5c28c','#a5cdeb','#7fcbd8','#a9dcd7'][(level-1)%6]);
+ const decor=[];
+ for(const side of [-1,1]){
+  const x=side*565;
+  decor.push({type:'palm',x,y:0,z:-310,scale:39},{type:'shrub',x:x+side*54,y:0,z:-293,scale:21},{type:'flowers',x:x-side*41,y:0,z:-276,scale:13});
+  decor.push({type:'crate',x:side*660,y:0,z:-239,scale:22},{type:'barrel',x:side*690,y:0,z:-272,scale:19});
+ }
+ for(let i=0;i<3;i++)decor.push({type:'cloud',x:-610+i*580,y:365+(i%2)*42,z:-570,scale:38+(i%2)*9});
+ decorateHarbor(T,p,{positions:decor,seed:level});
+ this.scene.background.set(['#6ed1fa','#70dce8','#ffc080','#99d0fa','#77c7f0','#7ee0d8'][(level-1)%6]);
  }
  celebrate(side){for(const c of this.confetti)c.obj.removeFromParent();this.confetti=[];let colors=[M.gold,M.blue,M.white,M.red,M.lightGrass];for(let i=0;i<26;i++){const o=box(this.fx,side*490,210,0,7,6,4,colors[i%5]);this.confetti.push({obj:o,vx:(Math.random()-.5)*380,vy:160+Math.random()*220,vz:(Math.random()-.5)*190,t:1.3})}}
  draw(w,dt){if(this.disposed)return;if(w.level!==this.last)this.build(w.level);const a=w.players[0],b=w.players[1],ball=w.ball;let pose=w.phase==='goal'&&w.lastGoal===0?'win':a.kickT>0?'jump':!a.ground?(a.vy>0?'jump':'fall'):Math.abs(a.vx)>10?'run':'idle';this.hero.root.position.set(a.x,a.y,0);this.hero.update(dt,{dir:a.face,vs:Math.abs(a.vx)/100,vy:a.vy/100,golden:w.boost,inv:0,hurt:0,yaw:.6},pose);

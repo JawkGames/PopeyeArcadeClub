@@ -355,7 +355,7 @@ function bind() {
   const background = () => {
     pointers.clear();
     keys.clear();
-    if (mode === 'play'&&!ads.busy) change('pause');
+    if (mode === 'play'&&!ads.busy&&(!window.Club?.enabled||document.hidden||!window.parent.document.hasFocus())) change('pause');
     audio.block('background',true);
   };
   window.addEventListener('blur', background);
@@ -488,8 +488,8 @@ function hud(g) {
   }
   if (g.kind === 'tour') v.text(t.round.replace('{n}',g.ri+1)+'  ·  '+g.w.target+' ★',cx,100,24,'#ffe9c4');
   else if (g.kind === '1p' && g.levelKey) v.text(t[g.levelKey], cx, 100, 24, '#ffe9c4');
-  button(54, 44, 62, 56, '', pause, 'blue');
-  for (const x of [46, 62]) v.box(x, 44, 9, 26, 'white');
+  if(!window.Club?.enabled){button(54, 44, 62, 56, '', pause, 'blue');
+  for (const x of [46, 62]) v.box(x, 44, 9, 26, 'white');}
   toolbar(44);
   // kontroller
   const c = v.c;
@@ -742,8 +742,8 @@ function result() {
   v.text(title, W / 2, 90, 66 + Math.sin(clock * 4) * 2, happy ? '#ffe14a' : '#ffb38a');
   if (g.champion) v.text(tx('circuit')+' '+Math.ceil((g.ri+1)/RIVALS.length)+' ✔', W/2,150,32,'#fff3c4');
   // kazanan sevinir
-  if (w.winner === 0) drawLook(g.looks[0],W*.18,H*.78,1.7,'win');
-  else drawLook(g.looks[1], W * 0.18, H * 0.78, 1.6, 'win');
+  if(!window.Club?.enabled){if (w.winner === 0) drawLook(g.looks[0],W*.18,H*.78,1.7,'win');
+  else drawLook(g.looks[1], W * 0.18, H * 0.78, 1.6, 'win');}
   v.box(W / 2, H * 0.4, 460, 150, '#123d5cf0', '#ffdb8a', 30);
   v.text(g.names[0] + '   ' + w.score[0] + ' — ' + w.score[1] + '   ' + g.names[1], W / 2, H * 0.36, 34, 'white', 430);
   if (g.kind !== '2p') v.text(t.winsLabel+' '+wins+(g.award?'   ◉ +'+(g.award*(g.doubled?2:1)):''),W/2,H*.43,24,'#ffe9a6');
@@ -823,7 +823,7 @@ class Beach extends Phaser.Scene {
     THEMES.forEach((_, i) => v.background(i));
     this.game.events.on('postrender', () => tick(this.game.loop.delta));
     bind();
-    if(window.Club?.enabled){window.Club.bind({sound:m=>{audio.mode=m;save('sound',m);audio.sync();},unlock:()=>audio.init(),status:()=>({sound:audio.mode,state:mode,three:!!v.club3d})});select(window.Club.settings.language==='tr'?'tr':'en');loadRig().then(()=>{v.club3d=new Volley3D(W,H);startGame('tour',beaten);window.Club.ready()}).catch(e=>window.Club.error(e));}
+    if(window.Club?.enabled){window.Club.bind({sound:m=>{audio.mode=m;save('sound',m);audio.sync();},unlock:()=>audio.init(),pause:()=>{if(mode==='play')pause()},resume:()=>{if(mode==='pause')pause()},status:()=>({sound:audio.mode,state:mode,three:!!v.club3d,outfit:v.club3d?.player?.outfit})});select(window.Club.settings.language==='tr'?'tr':'en');loadRig().then(()=>{v.club3d=new Volley3D(W,H);startGame('tour',beaten);window.Club.ready()}).catch(e=>window.Club.error(e));}
     ads.init(audio);
     setTimeout(() => document.getElementById('load')?.remove(), 250);
   }

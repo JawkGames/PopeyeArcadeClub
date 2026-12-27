@@ -21,3 +21,11 @@ Three-stage sound: music + effects → effects only → silent. The shared saved
 Android kaynak hazırlığı (APK/AAB üretmez): `npm ci && npm run prepare:android`. Manifest ortak uygulama kimliğini dosyadan otomatik alır. `npm run test:ads` SDK mock testlerini, `npm test` 20 oyun tarayıcı doğrulamasını çalıştırır. Cihazda gerçek reklam doğrulaması ayrıca yapılmalıdır.
 
 Kaynak depolar özel olduğundan normal CI, koleksiyondaki sürümleri doğrular; yeniden ithalat yalnız yetkili yerel kaynak kopyalarıyla yapılır. Doku koleksiyondan çıkarılmıştır, özgün deposu korunmuştur. Kafa Topu, Voleybol'un spor mekaniğinden geliştirilen ayrı 3B futbol karşılaşmasıdır.
+
+## v0.6 — Bütünleşik liman koleksiyonu
+
+20 oyunun gerçek 3D dünyası ayrı palet ve aydınlatmayla daha canlı hale getirildi. Aynı Popeye kafası ve skinned gövde/giysi yuvaları kullanılır; seçim bütün oyunlara uygulanır. InteractiveGame'in mevcut ağaç, çalı, kaya, çiçek, fıçı, sandık geometrilerinden seçilen dekorlar ortak `src/club3d/club-decor.js` modülüne taşındı, oyun alanı dışında konumlandırılır.
+
+Ortak altın hesabı `web/economy.js`: başarıyla kazanılmış altın tüm oyunlardan aynı havuza aktarılır; gerçek banka parası harcanmaz. Dört kostüm, sekiz renk ve 32 kombinasyon; altınla veya doğrulanmış ödüllü reklamla açılır. Günlük bir ücretsiz ve en çok dört isteğe bağlı reklamlı hazine. Tarayıcıda gerçek reklam yok; `?testads=1` açık, iptal edilebilir test simülasyonu. Her oyun ortak tanıtım, üç ses kademesi, ana menü ve gerçek simülasyon duraklatma kontrolüne sahiptir. Yeni 12 ikon gerçek alfa bitmap.
+
+15 önceden 3D oyunun çalışır durumdaki koleksiyon bundle'ları, özel depo kaynaklarını yayımlamadan SHA256 doğrulamalı bsdiff deltalarıyla yenilenir. CI `tools/apply_visual_deltas.py` ile mevcut koleksiyon kopyalarını doğrular ve günceller; özgün kaynak depolar değişmez. 5 diğer oyunun 3D sahne kaynakları bu koleksiyonda geliştirilir.

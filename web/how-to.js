@@ -1,0 +1,22 @@
+export default {
+ billiards:{tr:'Istakayı nişanla, gücü ayarla ve topları ceplere gönder. Bölümü bitirince altın kazan.',en:'Aim the cue, choose your power and sink the balls. Clear the stage to earn gold.'},
+ bowling:{tr:'Topu hizala, kuvvetini ayarla ve lobutları devirmeye çalış.',en:'Line up the ball, choose power and knock down the pins.'},
+ golf:{tr:'Topu deliğe doğru nişanla. Engellerden kaçın, mümkün olduğunca az vuruşla bitir.',en:'Aim for the hole, avoid obstacles and finish in as few strokes as possible.'},
+ darts:{tr:'Hedefe nişan al ve dartı fırlat. Yüksek puanlı bölgelere vurmaya çalış.',en:'Aim and release the dart. Target high-scoring segments.'},
+ puck:{tr:'Diski sopanla karşı kaleye gönder, kendi kaleni koru.',en:'Use your striker to send the puck into the opponent’s goal and defend yours.'},
+ volley:{tr:'Sağa sola hareket et, zıpla ve topu filenin üzerinden rakip sahaya gönder.',en:'Move, jump and hit the ball over the net into your opponent’s court.'},
+ ski:{tr:'Kayak yaparken yön değiştir; pistteki engellerden kaçın ve hedefe ulaş.',en:'Steer down the slope, avoid obstacles and reach the finish.'},
+ rally:{tr:'Aracı yönlendir, parkurdaki dönüşleri ve engelleri aş, bitişe ulaş.',en:'Steer your vehicle around turns and obstacles to reach the finish.'},
+ rapids:{tr:'Tekneni akıntıda yönlendir, kayalardan kaçın ve hedefe ulaş.',en:'Steer through the rapids, avoid rocks and reach the finish.'},
+ kite:{tr:'Uçurtmayı yönlendir, hedefleri topla ve engellere takılma.',en:'Guide the kite, collect targets and avoid obstacles.'},
+ pinball:{tr:'Paletlere zamanında basarak topu oyunda tut ve hedeflerden puan kazan.',en:'Time the flippers to keep the ball in play and score from the targets.'},
+ mole:{tr:'Fıçıların içinden çıkan hedefleri zamanında vur; tehlikeli nesnelere dokunma.',en:'Hit targets as they pop out of the barrels, but avoid dangerous objects.'},
+ bumper:{tr:'Tekneni yönlendir; rakipleri çarpıştırırken sınırları ve tehlikeleri gözet.',en:'Steer your boat, bump rivals and stay away from hazards.'},
+ crane:{tr:'Vinci hareket ettir, yükü al ve doğru noktaya bırak.',en:'Move the crane, pick up cargo and deliver it to the matching spot.'},
+ lantern:{tr:'Fenerinle labirenti keşfet; hedeflere ulaş ve güvenli çıkışı bul.',en:'Explore the maze with your lantern, reach targets and locate the exit.'},
+ mirror:{tr:'Aynaları döndür, ışığı hedeflere ulaştırarak bulmacayı çöz.',en:'Rotate the mirrors to direct the beam toward its targets.'},
+ switch:{tr:'Anahtarları doğru sırada kullan ve yolları açarak çıkışa ulaş.',en:'Use switches in the right order, open the paths and reach the exit.'},
+ pipeline:{tr:'Boru parçalarını döndür, sızıntısız bir akış oluştur.',en:'Rotate the pipe pieces and create a continuous leak-free flow.'},
+ snake:{tr:'Yılanı yönlendir, nesneleri topla ve kendi kuyruğuna ya da engellere çarpma.',en:'Guide the snake, collect items and avoid your tail and obstacles.'},
+ headball:{tr:'Hareket et, zıpla ve topa kafa ya da şut vur. Kendi kaleni koru, rakipten çok gol at.',en:'Move, jump, head or kick the ball. Defend your goal and outscore your rival.'}
+}

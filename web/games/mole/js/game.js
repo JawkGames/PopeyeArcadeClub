@@ -168,9 +168,10 @@ export class GameScene extends Phaser.Scene {
     this.loadLevel(stage);
     this.layout();
     this.result = null;
+    this.clubRewarded=false;
     this.p.mode = 'stand';
-    this.mode('intro');
-    this.timer = C.intro;
+    this.mode(window.Club?.enabled ? 'play' : 'intro');
+    this.timer = window.Club?.enabled ? 0 : C.intro;
     this.hooks.input.reset();
   }
   restartLevel() {
@@ -474,6 +475,7 @@ export class GameScene extends Phaser.Scene {
     }
     this.pow(h.x + rand(-10, 10), headY, !main || this.power > 0);
     if (t.kind === 'coin') {
+      window.Club?.wallet?.adjust(10,'Mole · picked gold');
       this.addScore(s.coin * (this.power > 0 ? 2 : 1), h.x, headY, '#ffe27a');
       this.sparks(h.x, headY, 8);
       this.fling(F.coin, h.x, this.feetY(h, t), h.bw * L.h, { vy: -900, g: 600, spin: 6, life: 0.7 });
@@ -602,6 +604,10 @@ export class GameScene extends Phaser.Scene {
     if (!this.lostLife) b += C.safeBonus;
     this.clearBonus = b;
     this.result = { hits: this.hits, aim: Math.round(aim * 100), combo: this.bestCombo, safe: !this.lostLife };
+    if(!this.clubRewarded){
+      const coins=Math.min(105,35+Math.round(aim*20)+Math.min(this.bestCombo,20)+(this.lostLife?0:10));
+      if(window.Club?.wallet?.adjust(coins,'Mole · stage '+this.stage))this.clubRewarded=true;
+    }
     this.addScore(b);
     this.hooks.save.unlock(this.stage + 1);
     this.hooks.audio.play('clear');

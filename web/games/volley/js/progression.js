@@ -50,6 +50,14 @@ export function createProgress(raw){
  }}catch{}return p;
 }
 export const progress=createProgress(read(key,null));
+// The embedded collection owns all gold. Preserve old standalone saves but
+// never transfer a legacy balance into the shared wallet or mint it again.
+if(globalThis.window?.Club?.enabled && window.Club.wallet){
+  Object.defineProperty(progress,'coins',{enumerable:true,configurable:true,get(){return window.Club.wallet.balance()},set(value){
+    const delta=value-window.Club.wallet.balance();
+    if(Number.isSafeInteger(delta)&&delta!==0)window.Club.wallet.adjust(delta,'Volleyball reward');
+  }});
+}
 export const persist=()=>save(key,JSON.stringify(progress));
 export const adsFor=cost=>Math.max(2,Math.min(5,Math.ceil(cost/350)));
 export function selectedLook(p=progress){const c=SUITS[p.equipped.suit].colors;return {...POPEYE,shirt:c[0],collar:c[1],pants:c[2],shoe:c[3]};}

@@ -23,3 +23,9 @@
 .club-embedded #shade article small{color:#255470!important}
 .club-embedded #shade .goalrow{color:#17465e!important}
 .club-embedded #jawk-fullscreen,.club-embedded #fs{display:none!important}
+/* Parent header owns home, pause and sound; local pause panel still works as fallback. */
+.club-embedded button[data-action="pause"],.club-embedded button[data-action="home"],.club-embedded button[data-action="wardrobe"],.club-embedded #pause,.club-embedded #pause-btn,.club-embedded #pauseB,.club-embedded #home-button,.club-embedded #back-to-menu{display:none!important}
+.club-embedded button.button,.club-embedded #shade button{background:linear-gradient(#40bce1,#167fb3);border-color:#f9e38e;color:#fffbe9;box-shadow:0 3px #13517a}
+.club-embedded button.primary,.club-embedded #shade button.primary{background:linear-gradient(#52dc89,#1ca769);border-color:#e3ffc6}
+.club-embedded .button.reward,.club-embedded .reward-btn{background:linear-gradient(#ffef99,#fcae2c);color:#4c360b;border-color:#fff0ad}
+.club-embedded #screen .panel,.club-embedded #shade article{border-color:#ffcc4a!important}

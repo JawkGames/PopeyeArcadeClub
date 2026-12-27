@@ -54,7 +54,7 @@ function change(m) {
 }
 // ---------- oyun akışı ----------
 function startCourse(ci, spinach = false) {
-  game = { ci, hi: 0, scores: Array(9).fill(null), spinachBonus: spinach };
+  game = { ci, hi: 0, scores: Array(9).fill(null), creditedHoles:new Set(), spinachBonus: spinach };
   audio.course(COURSES[ci].music);
   startHole();
   change('play');
@@ -134,6 +134,7 @@ function events(e, d) {
     v.burst('spark', g.ball.x, g.ball.y, 16, 200, 0.6);
   } else if (e === 'anchor') {
     audio.play('anchor');
+    if(!anchors.has(g.idx))window.Club?.wallet?.adjust(12,'Golf · anchor '+(g.idx+1));
     anchors.add(g.idx);
     save('anchors', JSON.stringify([...anchors]));
     label('⚓ ' + anchors.size, '#ffd84a');
@@ -184,6 +185,10 @@ function finishHole(strokes, capped = false) {
   const g = game,
     par = g.H.par;
   g.scores[g.hi] = strokes;
+  if(!capped && !g.creditedHoles.has(g.hi)){
+    const earned=Math.max(15,Math.min(65,30+(par-strokes)*7+(strokes===1?15:0)));
+    if(window.Club?.wallet?.adjust(earned,'Golf · hole '+(g.idx+1)))g.creditedHoles.add(g.hi);
+  }
   g.result = capped ? t.limit : resultName(strokes, par);
   g.phase = 'sunk';
   g.timer = 0;
@@ -395,7 +400,7 @@ function bind() {
     pointers.clear();
     drag = null;
     keys.clear();
-    if (mode === 'play') change('pause');
+    if (mode === 'play' && (!window.Club?.enabled || document.hidden || !window.parent.document.hasFocus())) change('pause');
   };
   window.addEventListener('blur', background);
   document.addEventListener('visibilitychange', () => {
@@ -593,8 +598,8 @@ function hud() {
   const g = game,
     par = g.H.par;
   v.box(360, 52, 700, 92, '#052643e0', '#b4f8ff', 24);
-  button(56, 52, 66, 60, '', pause, 'blue');
-  for (const x of [48, 64]) v.box(x, 52, 9, 26, 'white');
+  if(!window.Club?.enabled){button(56, 52, 66, 60, '', pause, 'blue');
+  for (const x of [48, 64]) v.box(x, 52, 9, 26, 'white');}
   v.text(t.hole + ' ' + (g.hi + 1) + '/9', 230, 34, 30, 'white', 210);
   v.text(t.par + ' ' + par + '   ·   ' + t.strokes + ' ' + g.strokes, 230, 70, 26, '#ffe682', 230);
   const tot = total(g),
@@ -604,7 +609,7 @@ function hud() {
   toolbar(140);
   // alt: Popeye ve "topa dön"
   const st = clock < g.pop.until ? g.pop.state : g.aim ? 'aim' : 'idle';
-  v.popeye(110, Hs - 120, g.superNext ? (st === 'idle' ? 'super' : st) : st, clock, g.superNext);
+  if(!window.Club?.enabled)v.popeye(110, Hs - 120, g.superNext ? (st === 'idle' ? 'super' : st) : st, clock, g.superNext);
   v.smoke();
   if (g.superNext) {
     v.box(330, Hs - 70, 250, 56, '#006c43e8', '#adff76', 26);
@@ -820,7 +825,7 @@ class Course extends Phaser.Scene {
     this.game.events.on('postrender', () => tick(this.game.loop.delta));
     bind();
     if(window.Club?.enabled){
-      window.Club.bind({sound:m=>{audio.mode=m;save('sound',m);if(audio.music)audio.music.gain.value=m?0:.22;if(audio.fx)audio.fx.gain.value=m===2?0:1;},unlock:()=>audio.init(),status:()=>({sound:audio.mode,state:mode,three:!!v.club3d})});
+      window.Club.bind({sound:m=>{audio.mode=m;save('sound',m);if(audio.music)audio.music.gain.value=m?0:.22;if(audio.fx)audio.fx.gain.value=m===2?0:1;},unlock:()=>audio.init(),pause:()=>{if(mode==='play')pause()},resume:()=>{if(mode==='pause')pause()},status:()=>({sound:audio.mode,state:mode,three:!!v.club3d,outfit:v.club3d?.player?.outfit})});
       select(window.Club.settings.language==='tr'?'tr':'en');
       loadRig().then(()=>{v.club3d=new Golf3D(W,Hs,{pose:moverPose,moverGeom,zoneShape});startCourse(Math.max(0,Math.min(3,unlocked-1)));window.Club.ready()}).catch(e=>window.Club.error(e));
     }

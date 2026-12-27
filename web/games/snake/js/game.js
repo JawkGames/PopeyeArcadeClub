@@ -121,6 +121,7 @@ export class GameScene extends Phaser.Scene {
         }
     this.eaten = 0;
     this.buoyDone = false;
+    this.clubRewarded=false;
     this.clearItems();
     this.respawn();
     this.placeFood();
@@ -365,6 +366,7 @@ export class GameScene extends Phaser.Scene {
       this.placeFood();
     }
     if (this.coin && this.coin.x === x && this.coin.y === y) {
+      window.Club?.wallet?.adjust(10,'Snake · picked gold');
       this.addScore(C.scores.coin, p.x, p.y - 50);
       this.hooks.audio.play('treat', 0.8);
       this.sparkle(p.x, p.y, 0xffd84a, 10);
@@ -716,6 +718,10 @@ export class GameScene extends Phaser.Scene {
 
   stageClear() {
     this.clearBonus = this.snake.length * C.scores.segment + C.scores.clearStep * this.stage;
+    if(!this.clubRewarded){
+      const coins=Math.min(105,30+Math.min(this.snake.length,35)+Math.min(this.stage,20));
+      if(window.Club?.wallet?.adjust(coins,'Snake · stage '+this.stage))this.clubRewarded=true;
+    }
     this.addScore(this.clearBonus, this.cx, this.oy + 40);
     this.pose = { f: F.hero.win, t: 99 };
     for (const p of this.pirates) if (!p.down) this.knockPirate(p, true);

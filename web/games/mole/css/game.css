@@ -392,3 +392,5 @@ strong {
 .lv button:disabled {
   opacity: 0.45;
 }
+
+.club-embedded #tools{display:none!important}

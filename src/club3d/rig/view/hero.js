@@ -31,7 +31,11 @@ export class Hero {
     this.wear(outfit);
   }
   wear(id) {
-    const o = OUTFITS.find((x) => x.id === id) || OUTFITS[0]; if (this.outfit === o.id) return; this.outfit = o.id;
+    const common = globalThis.window?.Club?.enabled ? window.Club.cosmetics?.current?.() : null;
+    const selected = common || (id && typeof id === "object" ? id : null);
+    const o = selected && Array.isArray(selected.c) && selected.c.length === 5 ? selected : (OUTFITS.find((x) => x.id === id) || OUTFITS[0]);
+    const key = o.signature || o.id;
+    if (this.outfit === key) return; this.outfit = key;
     o.c.forEach((c, i) => this.mat.userData.uni.uSlot.value[i + 1].set(c));
     if (this.hat) this.skull.remove(this.hat); this.hat = model("hat_" + o.hat, this.mat); this.skull.add(this.hat); this.pipe.visible = o.hat !== "helmet";
   }
@@ -41,6 +45,7 @@ export class Hero {
   leg(s, swing, bend = 0.05, out = 0, foot = 0) { const k = s === "L" ? 1 : -1; this.set("leg" + s, -swing, 0, k * out); this.set("shin" + s, bend); this.set("foot" + s, foot); }
   /** st: state name, h: hero of the world (or a stand-in in the menu) */
   update(dt, h, st = h.state) {
+    if (globalThis.window?.Club?.enabled) this.wear("sailor");
     this.t += dt;
     const t = this.t, v = abs(h.vs || 0); let rate = 16, lift = 0, spin = 0, yaw = 1.02, sq = 1, lean = 0;
     this.phase += dt * (3.6 + v * 1.75); const p = this.phase, S = sin(p), Co = cos(p);

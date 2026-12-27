@@ -31,6 +31,12 @@ def main():
         page.goto(url,wait_until='domcontentloaded');page.locator('#intro').wait_for(state='visible',timeout=30000)
         assert page.locator('#meter').get_attribute('aria-valuenow')=='100'
         page.locator('#enter').click();assert page.locator('.game-card').count()==20
+        page.locator('#gift-open').click();page.locator('#daily-free').click();assert page.locator('#gold-count').inner_text()=='120';assert page.locator('#daily-free').is_disabled();page.locator('#daily-close').click()
+        page.locator('#shop-open').click();page.locator('#wardrobe-preview canvas').wait_for(state='visible',timeout=30000)
+        assert page.locator('#shop-grid .shop-card').count()==4
+        page.locator('#tab-dyes').click();assert page.locator('#shop-grid .shop-card').count()==8
+        page.locator('#shop-close').click()
+        print('PASS common daily gift and actual live 3D wardrobe',flush=True)
         assert page.locator('.game-card .badge').evaluate_all("x=>x.every(b=>b.textContent.startsWith('3D'))")
         for category,count in [('sport',11),('arcade',5),('puzzle',4),('all',20)]:
             page.locator(f'[data-cat={category}]').click();assert page.locator('.game-card').count()==count,(category,count)
@@ -45,6 +51,9 @@ def main():
                 if g['orientation']=='landscape':page.set_viewport_size({'width':844,'height':390})
                 else: page.set_viewport_size({'width':390,'height':844})
                 page.locator(f'[data-game={id}]').click()
+                page.locator('#game-intro').wait_for(state='visible',timeout=15000)
+                assert len(page.locator('#intro-game-how').inner_text())>10
+                page.locator('#game-start').click()
                 page.locator('#game-loading').wait_for(state='hidden',timeout=30000)
                 f=page.frame_locator('iframe')
                 # Original 3D/Phaser builds render a canvas; Doku is a DOM board.
@@ -70,6 +79,18 @@ def main():
                 assert fr.evaluate("window.Club.ads.native()") is False
                 assert fr.evaluate("window.Club.ads.show('rewarded')") is False,'ordinary web must not grant fake reward'
                 row['shared_ads']=True
+                assert fr.evaluate("typeof Club.wallet.adjust==='function' && typeof Club.cosmetics.current==='function'"),'shared gold/wardrobe missing'
+                assert fr.evaluate("Club.cosmetics.current().signature") is not None
+                prior=fr.evaluate("Club.wallet.balance()")
+                assert fr.evaluate("Club.wallet.adjust(25,'browser-qa')") is True
+                assert fr.evaluate("Club.wallet.balance()")==prior+25
+                row['shared_wallet']=True;row['intro']=True
+                # The common pause button uses each game's real simulation callback.
+                fr.wait_for_function("['play','playing','intro','pause','paused','dying'].includes(Club.api.status().state)",timeout=12000)
+                assert fr.evaluate("typeof Club.api.pause==='function' && typeof Club.api.resume==='function'"),'pause adapter absent'
+                page.locator('#club-pause').click();page.locator('#pause-overlay').wait_for(state='visible',timeout=3000)
+                page.locator('#game-resume').click();page.locator('#pause-overlay').wait_for(state='hidden',timeout=3000)
+                row['shared_pause']=True
                 # Validate actual namespaced persistence, not the games' original unscoped keys.
                 fr.evaluate("localStorage.setItem('club-test','ok')")
                 assert fr.evaluate("localStorage.getItem('club-test')")=='ok','child localStorage failed'
@@ -94,11 +115,19 @@ def main():
         assert page.locator('#games').evaluate('(e)=>e.scrollWidth<=e.clientWidth+1')
         print('PASS small phone and desktop layouts',flush=True)
         # Test the common parent's real preview overlay from an actual child game.
+        # Shared gold from 20 separate children buys one outfit everywhere.
+        assert int(page.locator('#gold-count').inner_text().replace('.','').replace(',',''))>=620
+        page.locator('#shop-open').click();page.locator('[data-item=keeper]').click();page.locator('#buy-gold').click();assert page.locator('#equip-item').is_disabled()
+        page.locator('#tab-dyes').click();page.locator('[data-item=ocean]').click();assert page.locator('#buy-gold').is_disabled();page.locator('#shop-close').click()
         page.goto(url+'?testads=1#billiards')
+        page.locator('#game-intro').wait_for(state='visible',timeout=15000);page.locator('#game-start').click()
         page.locator('#game-loading').wait_for(state='hidden',timeout=30000)
         page.wait_for_function("document.querySelector('iframe')?.contentWindow?.Club?.started===true",timeout=30000)
         fr=page.frames[-1]
         assert fr.evaluate("window.Club.ads.test()") is True
+        assert fr.evaluate("Club.cosmetics.current().id")=='keeper'
+        assert fr.evaluate("Club.cosmetics.current().signature")=='keeper:original'
+        assert fr.evaluate("Club.wallet.balance()")==170
         assert fr.evaluate("window.Club.ads.show('rewarded')") is True
         fr.evaluate("window.__short=window.Club.ads.show('rewardedInterstitial');true")
         page.locator('.club-ad-preview button').click()
@@ -106,10 +135,15 @@ def main():
         assert fr.evaluate("window.Club.ads.show('rewardedInterstitial')") is True
         page.locator('#back').click()
         assert page.locator('iframe').count()==0
-        print('PASS shared ad gateway: 20/20, two kinds and cancelable web test',flush=True)
+        # Opt-in ad unlock test and actual subsequent game costume selection.
+        page.locator('#shop-open').click();page.locator('#tab-dyes').click();page.locator('[data-item=ocean]').click();page.locator('#buy-ad').click();page.locator('.club-ad-preview button').click();assert page.locator('#buy-ad').is_visible()
+        page.locator('#buy-ad').click();page.locator('#equip-item').wait_for(state='visible',timeout=8000);assert page.locator('#equip-item').is_disabled();page.locator('#shop-close').click()
+        page.locator('[data-game=volley]').click();page.locator('#game-start').click();page.locator('#game-loading').wait_for(state='hidden',timeout=30000)
+        assert page.frames[-1].evaluate("Club.cosmetics.current().signature")=='keeper:ocean'
+        print('PASS shared wallet, live wardrobe, common controls, two ad types and cancelable cosmetic unlock',flush=True)
         browser.close()
     server.shutdown()
-    ok=sum(r['ok'] for r in results);report={'passed':ok,'total':len(results),'results':results,'entry_filter_language':True,'small_and_desktop':True,'common_ads_preview':True}
+    ok=sum(r['ok'] for r in results);report={'passed':ok,'total':len(results),'results':results,'entry_filter_language':True,'small_and_desktop':True,'common_ads_preview':True,'common_wallet_wardrobe':True}
     (ROOT/'test-results.json').write_text(json.dumps(report,indent=2)+'\n')
     print(f'{ok}/{len(results)} game entries passed',flush=True)
     return 0 if ok==len(results) else 1
