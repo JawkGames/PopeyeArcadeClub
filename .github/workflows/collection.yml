@@ -2,10 +2,13 @@ name: Assemble and verify collection
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, club-unify]
     paths:
       - 'sources.json'
       - 'tools/import_games.py'
+      - 'tools/adapt_games.py'
+      - 'src/club3d/**'
+      - 'web/club-game.css'
       - 'tools/test_collection.py'
       - '.github/workflows/collection.yml'
       - 'web/index.html'
@@ -21,6 +24,10 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - name: Install collection build tools
+        run: npm ci
+      - name: Build shared three-dimensional renderer
+        run: npm run build:3d
       - name: Import pinned standalone game runtime
         run: python3 tools/import_games.py
       - name: Install browser checks
@@ -40,8 +47,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add web/games test-results.json
+          git add web/games web/club3d test-results.json
           if ! git diff --cached --quiet; then
             git commit -m "Vendor 20 pinned games and verify independent collection [skip ci]"
-            git push origin HEAD:main
+            git push origin "HEAD:$GITHUB_REF_NAME"
           fi

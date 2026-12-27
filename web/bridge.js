@@ -1,6 +1,8 @@
-/* Each installed mini-game has its own persistent save namespace, even in one WebView. */
+/* Collection runtime: one shared sound preference, quick start and independent game saves. */
 (function(){
  const id=document.currentScript?.dataset.game;if(!id)return;const prefix='arcadeclub:game:'+id+':';
+ const embedded=window.parent!==window;let settings={sound:0,language:'tr'},api=null,started=false;
+ try{const ns=window.parent.localStorage;settings.sound=Number(ns.getItem('arcadeclub:sound'))||0;settings.language=ns.getItem('arcadeclub:language')||window.parent.document.documentElement.lang||'tr'}catch{}
  function wrap(store,prop){
   if(!store)return;const get=store.getItem.bind(store),set=store.setItem.bind(store),remove=store.removeItem.bind(store),key=store.key.bind(store);
   const keys=()=>Array.from({length:store.length},(_,i)=>key(i)).filter(k=>k?.startsWith(prefix));
@@ -9,10 +11,13 @@
   try{Object.defineProperty(window,prop,{value:proxy,configurable:true})}catch{}
  }
  try{wrap(window.localStorage,'localStorage');wrap(window.sessionStorage,'sessionStorage')}catch{}
+ const send=(type,fields={})=>{if(embedded)parent.postMessage({type,id,...fields},location.origin)};
+ window.Club={enabled:embedded,settings,get started(){return started},bind(callbacks){api=callbacks;api.sound?.(settings.sound)},ready(){started=true;send('club:ready')},error(message){send('club:error',{message:String(message)})},exit(){send('club:exit')},get api(){return api}};
+ if(embedded){document.documentElement.classList.add('club-embedded');document.addEventListener('DOMContentLoaded',()=>document.body.classList.add('club-embedded'));const style=document.createElement('link');style.rel='stylesheet';style.href='../../club-game.css';document.head?.append(style);if(!document.head)document.addEventListener('DOMContentLoaded',()=>document.head.append(style));}
  const contexts=new Set();
  for(const key of ['AudioContext','webkitAudioContext']){try{const Native=window[key];if(!Native)continue;window[key]=class extends Native{constructor(...a){super(...a);contexts.add(this)}}}catch{}}
  function silence(){document.querySelectorAll('audio,video').forEach(a=>{try{a.pause()}catch{}});contexts.forEach(a=>a.suspend?.().catch(()=>{}));}
- addEventListener('message',e=>{if(e.source===parent&&e.origin===location.origin&&e.data?.type==='club:stop')silence()});
+ addEventListener('message',e=>{if(e.source!==parent||e.origin!==location.origin)return;if(e.data?.type==='club:stop'){silence();api?.stop?.()}if(e.data?.type==='club:sound'&&[0,1,2].includes(e.data.mode)){settings.sound=e.data.mode;api?.sound?.(settings.sound)}});
  addEventListener('pagehide',silence);document.addEventListener('visibilitychange',()=>{if(document.hidden)silence()});
- if(window.parent!==window){try{Element.prototype.requestFullscreen=function(){parent.postMessage({type:'club:fullscreen'},location.origin);return Promise.resolve()}}catch{};try{document.exitFullscreen=function(){parent.postMessage({type:'club:fullscreen'},location.origin);return Promise.resolve()}}catch{}}
+ if(embedded){document.addEventListener('pointerdown',()=>api?.unlock?.(),{passive:true});try{Element.prototype.requestFullscreen=function(){send('club:fullscreen');return Promise.resolve()}}catch{};try{document.exitFullscreen=function(){send('club:fullscreen');return Promise.resolve()}}catch{}}
 })();

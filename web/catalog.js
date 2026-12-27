@@ -22,7 +22,7 @@ export default [
     "en": "Mini Golf",
     "tr": "Mini Golf",
     "category": "sport",
-    "mode": "2d",
+    "mode": "3d",
     "orientation": "portrait",
     "entry": "index.html"
   },
@@ -49,7 +49,7 @@ export default [
     "en": "Volleyball",
     "tr": "Voleybol",
     "category": "sport",
-    "mode": "2d",
+    "mode": "3d",
     "orientation": "landscape",
     "entry": "index.html"
   },
@@ -103,7 +103,7 @@ export default [
     "en": "Whack-a-Mole",
     "tr": "Köstebek",
     "category": "arcade",
-    "mode": "2d",
+    "mode": "3d",
     "orientation": "landscape",
     "entry": "index.html"
   },
@@ -166,7 +166,7 @@ export default [
     "en": "Snake",
     "tr": "Yılan",
     "category": "arcade",
-    "mode": "2d",
+    "mode": "3d",
     "orientation": "landscape",
     "entry": "index.html"
   },
@@ -175,7 +175,7 @@ export default [
     "en": "Doku",
     "tr": "Doku",
     "category": "puzzle",
-    "mode": "2d",
+    "mode": "3d",
     "orientation": "portrait",
     "entry": "index.html"
   }

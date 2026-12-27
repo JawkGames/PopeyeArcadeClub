@@ -1,1 +1,22 @@
-{"name":"popeye-arcade-club","version":"0.2.0","private":true,"type":"module","scripts":{"serve":"python3 -m http.server 8000 -d web","test":"python3 tools/test_collection.py"},"dependencies":{"@capacitor/core":"^8.0.0","@capacitor/android":"^8.0.0","@capacitor/ios":"^8.0.0"},"devDependencies":{"@capacitor/cli":"^8.0.0"}}
+{
+  "name": "popeye-arcade-club",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "python3 -m http.server 8000 -d web",
+    "test": "python3 tools/test_collection.py",
+    "build:3d": "esbuild src/club3d/world.js src/club3d/doku.js --bundle --minify --format=esm --target=es2020 --outdir=web/club3d --splitting"
+  },
+  "dependencies": {
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/ios": "^8.0.0",
+    "@capacitor-community/admob": "8.3.0",
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.0.0",
+    "esbuild": "0.28.2"
+  }
+}

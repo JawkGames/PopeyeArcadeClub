@@ -31,6 +31,7 @@ def main():
         page.goto(url,wait_until='domcontentloaded');page.locator('#intro').wait_for(state='visible',timeout=30000)
         assert page.locator('#meter').get_attribute('aria-valuenow')=='100'
         page.locator('#enter').click();assert page.locator('.game-card').count()==20
+        assert page.locator('.game-card .badge').evaluate_all("x=>x.every(b=>b.textContent.startsWith('3D'))")
         for category,count in [('sport',10),('arcade',5),('puzzle',5),('all',20)]:
             page.locator(f'[data-cat={category}]').click();assert page.locator('.game-card').count()==count,(category,count)
         page.locator('#lang').click();page.locator('[data-lang=en]').click();assert page.locator('#choose').inner_text()=='Choose your game'
@@ -39,7 +40,7 @@ def main():
         page.wait_for_function("[...document.querySelectorAll('.game-card img')].every(i=>i.complete&&i.naturalWidth>0)",timeout=15000)
         print('PASS entry, actual image preload, 20 cards, category filters, language',flush=True)
         for g in GAMES:
-            id=g['id'];row={'game':id,'mode':g['mode'],'ok':False};problems.clear();failed.clear();page.evaluate("localStorage.removeItem('club-test')")
+            id=g['id'];row={'game':id,'mode':'3d','source_mode':g['mode'],'ok':False};problems.clear();failed.clear();page.evaluate("localStorage.removeItem('club-test')")
             try:
                 if g['orientation']=='landscape':page.set_viewport_size({'width':844,'height':390})
                 else: page.set_viewport_size({'width':390,'height':844})
@@ -54,6 +55,17 @@ def main():
                     f.locator('canvas').first.wait_for(state='visible',timeout=20000)
                     f.locator('canvas').first.evaluate('(c)=>{if(c.width<16||c.height<16)throw Error("Canvas zero size")}')
                 fr=page.frames[-1]
+                assert fr.evaluate("window.Club?.started===true"),'collection direct start not confirmed'
+                info=fr.evaluate("window.Club.api?.status?.()")
+                assert info is not None,(id,'game did not register shared adapter')
+                if id!='doku':assert info['state'] in ('play','playing','intro','dying','pause'),(id,info)
+                if g['mode']=='2d':assert info.get('three') is True,(id,'real 3D layer missing')
+                # Shared sound button cycles and changes the actual child's audio manager.
+                for _ in range(3):
+                    page.locator('#play-sound').click()
+                    expected=int(page.locator('#play-sound').get_attribute('data-mode'))
+                    fr.wait_for_function("""m=>{const v=window.Club.api?.status?.()?.sound;return (typeof v==='object'?v.mode:v)===m}""",arg=expected,timeout=5000)
+                row['shared_sound']=True;row['direct_play']=True
                 # Validate actual namespaced persistence, not the games' original unscoped keys.
                 fr.evaluate("localStorage.setItem('club-test','ok')")
                 assert fr.evaluate("localStorage.getItem('club-test')")=='ok','child localStorage failed'

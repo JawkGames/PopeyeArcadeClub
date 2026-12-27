@@ -3,6 +3,7 @@
 from pathlib import Path
 import argparse,json,subprocess,shutil,tempfile,re
 ROOT=Path(__file__).resolve().parents[1]
+from adapt_games import build_old_3d, adapt_2d, adapt_doku
 CAT=json.loads((ROOT/'sources.json').read_text())
 def run(*args,**kw): subprocess.run(args,check=True,**kw)
 def bridge(path,id):
@@ -24,6 +25,7 @@ def load_games(local=None):
             if id=='doku':
                 if not (dst/'index.html').is_file():raise RuntimeError('Doku snapshot missing')
                 bridge(dst/'index.html',id)
+                adapt_doku(dst)
                 continue
             if local:
                 src=Path(local)/repo
@@ -42,6 +44,8 @@ def load_games(local=None):
             for name in ('ATTRIBUTIONS.md','README.md','DESIGN.md'):
                 if (src/name).is_file():shutil.copy2(src/name,dst/name)
             bridge(dst/'index.html',id)
+            if g['mode']=='3d':build_old_3d(src,dst,g)
+            else:adapt_2d(dst,g)
             print(id,sha,len(list(dst.rglob('*'))),flush=True)
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--local');args=p.parse_args();load_games(args.local)

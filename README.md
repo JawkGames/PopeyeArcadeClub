@@ -9,3 +9,7 @@ Twenty complete existing games in a single standalone collection. The 3D edition
 
 ## v0.2.0 — consistent menu icons
 The ten sports cards use individually centered transparent 3D Popeye sport illustrations matching the ten arcade and puzzle cards. The old layered icon/thumbnail presentation is no longer used. All original embedded game sources remain unchanged.
+
+## v0.3.0 — one collection experience
+All 20 entries now start directly into their original game logic with a shared sound switch and consistent collection UI. The five former 2D titles have genuine Three.js world renderers driven by their existing simulation (Doku keeps the handmade tile art as textures on 3D meshes). The 15 existing 3D games retain their original models, levels and mechanics. All ports live in this collection only.
+Three-stage sound: music + effects → effects only → silent. The shared saved preference is applied to the actual sound managers and not a cosmetic mute icon.

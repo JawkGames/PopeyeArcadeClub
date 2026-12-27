@@ -17,14 +17,14 @@
   <div class="intro-bottom"><button id="enter" class="gold main-button"><span>▶</span> OYNA</button><button class="glass" id="introLang" aria-label="Dil / Language">🌐 TR</button></div>
 </main>
 <section id="catalog" class="screen catalog" aria-label="Oyun koleksiyonu" hidden>
-  <header class="club-head"><button class="glass" id="home" aria-label="Giriş">⌂</button><div class="head-title"><small>JAWK GAMES</small><strong>POPEYE <em>ARCADE CLUB</em></strong></div><button class="glass" id="lang" aria-label="Dil seç">🌐 TR</button><button class="glass" id="full" aria-label="Tam ekran">⛶</button></header>
+  <header class="club-head"><button class="glass" id="home" aria-label="Giriş">⌂</button><div class="head-title"><small>JAWK GAMES</small><strong>POPEYE <em>ARCADE CLUB</em></strong></div><button class="glass" id="lang" aria-label="Dil seç">🌐 TR</button><button class="glass sound-toggle" id="club-sound" aria-label="Ses"></button><button class="glass" id="full" aria-label="Tam ekran">⛶</button></header>
   <div class="greeting"><span class="eyebrow" id="welcome">LİMANA HOŞ GELDİN!</span><h2 id="choose">Oyununu seç</h2><p id="summary">20 oyun · Spor, arcade ve bulmaca</p></div>
   <nav class="filters" aria-label="Kategoriler" id="filters"></nav>
   <div id="games" class="game-grid"></div>
   <p class="bottom-note" id="note">Bütün oyunlar bu koleksiyonun içinde.</p>
 </section>
 <section id="player" class="screen player" hidden>
-  <header class="play-head"><button id="back" class="glass back" aria-label="Oyun seçimine dön">‹ <span>Oyunlar</span></button><strong id="play-title"></strong><button id="play-full" class="glass" aria-label="Tam ekran">⛶</button></header>
+  <header class="play-head"><button id="back" class="glass back" aria-label="Oyun seçimine dön">‹ <span>Oyunlar</span></button><strong id="play-title"></strong><button class="glass sound-toggle" id="play-sound" aria-label="Ses"></button><button id="play-full" class="glass" aria-label="Tam ekran">⛶</button></header>
   <div id="rotate-hint" class="rotate-hint" hidden>↻ Telefonunu yatay çevirerek daha rahat oynayabilirsin.</div>
   <div id="frame-slot"></div>
   <div id="game-loading" hidden role="status"><img id="game-art" alt=""><p id="game-load-text">Oyun yükleniyor…</p><div class="spinner"></div><button id="cancel" class="glass">İptal</button></div>
@@ -33,5 +33,5 @@
   <div class="load-bw"></div><div class="load-color" id="load-color"></div>
   <div class="load-panel"><strong>POPEYE ARCADE CLUB</strong><div id="load-status">Liman hazırlanıyor…</div><div class="meter" role="progressbar" id="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="bar"></div></div><span id="pct">0%</span></div>
 </section>
-<dialog id="languages"><header><h2>Language / Dil</h2><button class="glass" id="closeLang" aria-label="Kapat">✕</button></header><button data-lang="tr">🇹🇷 Türkçe</button><button data-lang="en">🇬🇧 English</button><p>Oyunların kendi dil ayarları korunur.</p></dialog>
+<dialog id="languages"><header><h2>Language / Dil</h2><button class="glass" id="closeLang" aria-label="Kapat">✕</button></header><button data-lang="tr">🇹🇷 Türkçe</button><button data-lang="en">🇬🇧 English</button><p>Koleksiyonun ortak dil ayarı.</p></dialog>
 </body></html>

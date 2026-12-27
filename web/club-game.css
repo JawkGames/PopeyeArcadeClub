@@ -1,0 +1,25 @@
+/* Jawk collection palette, shared by the internal playing and result screens. */
+.club-embedded{--club-navy:#133c52;--club-cream:#fff2d3;--club-sky:#d9f6fa;--club-gold:#ffca54}
+.club-embedded #screen .panel:not(.jawk-loading),.club-embedded #shade article,.club-embedded #panel:has(>.primary){background:linear-gradient(160deg,#fff8df,#d8f4f4)!important;color:#173d54!important;border:3px solid #f9cd70!important;border-radius:22px!important;box-shadow:0 7px 0 #153f59,0 12px 38px #07233355!important}
+.club-embedded #screen .panel h2,.club-embedded #shade h2,.club-embedded #screen .panel .desc{color:#18475e!important;text-shadow:none!important}
+.club-embedded button.button,.club-embedded #shade button{background:linear-gradient(#60bdcf,#246b82);border-color:#a6e8e8;color:#fff9e4;box-shadow:0 3px #17475c}
+.club-embedded button.primary,.club-embedded #shade button.primary{background:linear-gradient(#6ee5a3,#169865);color:#fff;border-color:#c6f5d1;text-shadow:0 1px #25654a}
+.club-embedded .button.reward{background:linear-gradient(#ffe69b,#f1ad32);color:#473410;border-color:#ffe6a7}
+.club-embedded #hud,.club-embedded #match #hudL,.club-embedded #match #hudC{filter:none}
+.club-embedded #tools #sound,.club-embedded #tools #full,.club-embedded #fullscreen,.club-embedded #restart-settings,.club-embedded #settings,.club-embedded #sound,.club-embedded #version{display:none!important}
+.club-embedded #loading,.club-embedded #load,.club-embedded .jawk-loading{visibility:hidden!important}
+.club-embedded button[data-action="settings"],.club-embedded button[data-action="language"],.club-embedded button[data-action="audio"],.club-embedded button[data-action="privacy"]{display:none!important}
+.club-embedded .club-world3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.club-embedded #board{isolation:isolate}
+.club-embedded #board>canvas:not(.club-world3d){opacity:0}
+.club-embedded #match{z-index:2;pointer-events:none}.club-embedded #match button{pointer-events:auto}
+.club-embedded #shade,.club-embedded #tools,.club-embedded #home{z-index:5}
+.club-embedded .board-wrap{isolation:isolate}
+.club-embedded .club-doku3d{position:absolute;pointer-events:none;z-index:1}
+.club-embedded .doku3d-active .cell .tile{opacity:0!important}
+.club-embedded .doku3d-active .cell{background:transparent!important}
+.club-embedded .doku3d-active .cell .pet{z-index:3}
+.club-embedded #shade .tip,.club-embedded #shade p,.club-embedded #shade article .line,.club-embedded #shade article label{color:#1f526b!important;text-shadow:none!important}
+.club-embedded #shade article small{color:#255470!important}
+.club-embedded #shade .goalrow{color:#17465e!important}
+.club-embedded #jawk-fullscreen,.club-embedded #fs{display:none!important}
