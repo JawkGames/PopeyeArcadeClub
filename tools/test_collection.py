@@ -32,7 +32,7 @@ def main():
         assert page.locator('#meter').get_attribute('aria-valuenow')=='100'
         page.locator('#enter').click();assert page.locator('.game-card').count()==20
         assert page.locator('.game-card .badge').evaluate_all("x=>x.every(b=>b.textContent.startsWith('3D'))")
-        for category,count in [('sport',10),('arcade',5),('puzzle',5),('all',20)]:
+        for category,count in [('sport',11),('arcade',5),('puzzle',4),('all',20)]:
             page.locator(f'[data-cat={category}]').click();assert page.locator('.game-card').count()==count,(category,count)
         page.locator('#lang').click();page.locator('[data-lang=en]').click();assert page.locator('#choose').inner_text()=='Choose your game'
         page.locator('#lang').click();page.locator('[data-lang=tr]').click()
@@ -59,13 +59,17 @@ def main():
                 info=fr.evaluate("window.Club.api?.status?.()")
                 assert info is not None,(id,'game did not register shared adapter')
                 if id!='doku':assert info['state'] in ('play','playing','intro','dying','pause'),(id,info)
-                if g['mode']=='2d':assert info.get('three') is True,(id,'real 3D layer missing')
+                if g['mode']=='2d' or id=='headball':assert info.get('three') is True,(id,'real 3D layer missing')
                 # Shared sound button cycles and changes the actual child's audio manager.
                 for _ in range(3):
                     page.locator('#play-sound').click()
                     expected=int(page.locator('#play-sound').get_attribute('data-mode'))
                     fr.wait_for_function("""m=>{const v=window.Club.api?.status?.()?.sound;return (typeof v==='object'?v.mode:v)===m}""",arg=expected,timeout=5000)
                 row['shared_sound']=True;row['direct_play']=True
+                assert fr.evaluate("typeof window.Club.ads.show==='function'"),'shared ad gateway missing'
+                assert fr.evaluate("window.Club.ads.native()") is False
+                assert fr.evaluate("window.Club.ads.show('rewarded')") is False,'ordinary web must not grant fake reward'
+                row['shared_ads']=True
                 # Validate actual namespaced persistence, not the games' original unscoped keys.
                 fr.evaluate("localStorage.setItem('club-test','ok')")
                 assert fr.evaluate("localStorage.getItem('club-test')")=='ok','child localStorage failed'
@@ -89,9 +93,23 @@ def main():
         page.set_viewport_size({'width':1280,'height':720})
         assert page.locator('#games').evaluate('(e)=>e.scrollWidth<=e.clientWidth+1')
         print('PASS small phone and desktop layouts',flush=True)
+        # Test the common parent's real preview overlay from an actual child game.
+        page.goto(url+'?testads=1#billiards')
+        page.locator('#game-loading').wait_for(state='hidden',timeout=30000)
+        page.wait_for_function("document.querySelector('iframe')?.contentWindow?.Club?.started===true",timeout=30000)
+        fr=page.frames[-1]
+        assert fr.evaluate("window.Club.ads.test()") is True
+        assert fr.evaluate("window.Club.ads.show('rewarded')") is True
+        fr.evaluate("window.__short=window.Club.ads.show('rewardedInterstitial');true")
+        page.locator('.club-ad-preview button').click()
+        assert fr.evaluate("window.__short") is False
+        assert fr.evaluate("window.Club.ads.show('rewardedInterstitial')") is True
+        page.locator('#back').click()
+        assert page.locator('iframe').count()==0
+        print('PASS shared ad gateway: 20/20, two kinds and cancelable web test',flush=True)
         browser.close()
     server.shutdown()
-    ok=sum(r['ok'] for r in results);report={'passed':ok,'total':len(results),'results':results,'entry_filter_language':True,'small_and_desktop':True}
+    ok=sum(r['ok'] for r in results);report={'passed':ok,'total':len(results),'results':results,'entry_filter_language':True,'small_and_desktop':True,'common_ads_preview':True}
     (ROOT/'test-results.json').write_text(json.dumps(report,indent=2)+'\n')
     print(f'{ok}/{len(results)} game entries passed',flush=True)
     return 0 if ok==len(results) else 1

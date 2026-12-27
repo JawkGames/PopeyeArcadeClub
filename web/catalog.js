@@ -171,12 +171,12 @@ export default [
     "entry": "index.html"
   },
   {
-    "id": "doku",
-    "en": "Doku",
-    "tr": "Doku",
-    "category": "puzzle",
+    "id": "headball",
+    "en": "Head Ball",
+    "tr": "Kafa Topu",
+    "category": "sport",
     "mode": "3d",
-    "orientation": "portrait",
+    "orientation": "landscape",
     "entry": "index.html"
   }
 ];

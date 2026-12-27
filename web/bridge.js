@@ -12,7 +12,9 @@
  }
  try{wrap(window.localStorage,'localStorage');wrap(window.sessionStorage,'sessionStorage')}catch{}
  const send=(type,fields={})=>{if(embedded)parent.postMessage({type,id,...fields},location.origin)};
- window.Club={enabled:embedded,settings,get started(){return started},bind(callbacks){api=callbacks;api.sound?.(settings.sound)},ready(){started=true;send('club:ready')},error(message){send('club:error',{message:String(message)})},exit(){send('club:exit')},get api(){return api}};
+ const common=(method,...args)=>{try{return embedded?parent.ClubAdsGateway?.call(window,method,...args):false}catch{return false}};
+ const ads=Object.freeze(Object.fromEntries(['native','test','init','available','busy','warm','show','privacy','banner'].map(method=>[method,(...args)=>common(method,...args)])));
+ window.Club={ads,enabled:embedded,settings,get started(){return started},bind(callbacks){api=callbacks;api.sound?.(settings.sound)},ready(){started=true;send('club:ready')},error(message){send('club:error',{message:String(message)})},exit(){send('club:exit')},get api(){return api}};
  if(embedded){document.documentElement.classList.add('club-embedded');document.addEventListener('DOMContentLoaded',()=>document.body.classList.add('club-embedded'));const style=document.createElement('link');style.rel='stylesheet';style.href='../../club-game.css';document.head?.append(style);if(!document.head)document.addEventListener('DOMContentLoaded',()=>document.head.append(style));}
  const contexts=new Set();
  for(const key of ['AudioContext','webkitAudioContext']){try{const Native=window[key];if(!Native)continue;window[key]=class extends Native{constructor(...a){super(...a);contexts.add(this)}}}catch{}}

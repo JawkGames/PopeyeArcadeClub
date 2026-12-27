@@ -3,7 +3,7 @@
 from pathlib import Path
 import argparse,json,subprocess,shutil,tempfile,re
 ROOT=Path(__file__).resolve().parents[1]
-from adapt_games import build_old_3d, adapt_2d, adapt_doku
+from adapt_games import build_old_3d, adapt_2d
 CAT=json.loads((ROOT/'sources.json').read_text())
 def run(*args,**kw): subprocess.run(args,check=True,**kw)
 def bridge(path,id):
@@ -18,14 +18,16 @@ def copy(src,dst):
     shutil.copytree(src,dst,dirs_exist_ok=True,ignore=shutil.ignore_patterns('src','*.b64','.git','node_modules','.DS_Store'))
 def load_games(local=None):
     output=ROOT/'web/games';output.mkdir(exist_ok=True)
+    valid={g['id'] for g in CAT}
+    for folder in output.iterdir():
+        if folder.is_dir() and folder.name not in valid:shutil.rmtree(folder)
     with tempfile.TemporaryDirectory() as tmp:
         for g in CAT:
             id,repo,sha=g['id'],g['repo'],g['sha']
             dst=output/id
-            if id=='doku':
-                if not (dst/'index.html').is_file():raise RuntimeError('Doku snapshot missing')
-                bridge(dst/'index.html',id)
-                adapt_doku(dst)
+            if g.get('local'):
+                if not (dst/g['entry']).is_file():raise RuntimeError(id+' local game missing')
+                bridge(dst/g['entry'],id)
                 continue
             if local:
                 src=Path(local)/repo

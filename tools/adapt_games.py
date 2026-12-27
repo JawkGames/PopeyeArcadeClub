@@ -9,6 +9,8 @@ def build_old_3d(src,dst,g):
     # The 15 original 3D games keep their full simulation, levels and models.
     with tempfile.TemporaryDirectory() as tmp:
         p=Path(tmp)/'src';shutil.copytree(src/'src',p)
+        shutil.copy2(ROOT/'tools/adapters/ads3d.js',p/'ads.js')
+        cfg=p/'config.js';cs=cfg.read_text();cs=re.sub(r'export const ADS\s*=.*?;(?=\s*\n)', 'export const ADS={};',cs,count=1);cfg.write_text(cs)
         f=p/('app.js' if g['id'] in ('mirror','switch') else 'main.js')
         s=f.read_text()
         s='import {audioStatus as clubAudioStatus} from "./audio.js";\n'+s
@@ -26,6 +28,9 @@ def build_old_3d(src,dst,g):
         subprocess.run([str(ROOT/'node_modules/.bin/esbuild'),str(p/'main.js'),'--bundle','--minify','--format=iife','--target=es2020','--outfile='+str(dst/'main.js')],env=env,check=True,stdout=subprocess.DEVNULL)
 def adapt_2d(dst,g):
     id=g['id'];p=dst/'js/main.js';s=p.read_text()
+    shutil.copy2(ROOT/'tools/adapters/ads2d.js',dst/'js/ads.js')
+    config=dst/'js/config.js';cfg=config.read_text();cfg=re.sub(r"ca-app-pub-[0-9]+[~/][0-9]+","",cfg);config.write_text(cfg)
+    plat=dst/'js/platform.js';plat.write_text(plat.read_text().replace('isNativeApp() {','isNativeApp() {\n    if(window.Club?.enabled)return !!window.Club.ads.native();',1))
     if id in ('golf','volley'):
         cname='Golf3D' if id=='golf' else 'Volley3D'
         s='import { '+cname+', loadRig } from "../../../club3d/world.js";\n'+s
@@ -67,10 +72,3 @@ def adapt_2d(dst,g):
             # render once per Phaser scene update; the original render calls retain target positions for hit logic.
             s=replace(s,'if (this.info) this.draw(dt);','if (this.info) {this.draw(dt);if(this.club3d)this.club3d.draw(dt);}')
         game.write_text(s)
-def adapt_doku(dst):
-    path=dst/'index.html';s=path.read_text()
-    if 'data-club-doku' in s:return
-    # Preserve the user's original board images and every puzzle rule. WebGL extrudes the actual tiles.
-    script='''<script type="module" data-club-doku src="../../club3d/doku.js"></script>'''
-    s=s.replace('</body>',script+'\n</body>')
-    path.write_text(s)

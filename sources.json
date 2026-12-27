@@ -209,14 +209,15 @@
     "entry": "index.html"
   },
   {
-    "id": "doku",
-    "repo": "popeyedoku",
-    "sha": "4801a0ef190c708d4ab770b2d12c8399a4b9f001",
-    "en": "Doku",
-    "tr": "Doku",
-    "category": "puzzle",
-    "mode": "2d",
-    "orientation": "portrait",
-    "entry": "index.html"
+    "id": "headball",
+    "repo": null,
+    "sha": null,
+    "en": "Head Ball",
+    "tr": "Kafa Topu",
+    "category": "sport",
+    "mode": "3d",
+    "orientation": "landscape",
+    "entry": "index.html",
+    "local": true
   }
 ]
