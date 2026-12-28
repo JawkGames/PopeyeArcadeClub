@@ -51,9 +51,7 @@ def main():
                 if g['orientation']=='landscape':page.set_viewport_size({'width':844,'height':390})
                 else: page.set_viewport_size({'width':390,'height':844})
                 page.locator(f'[data-game={id}]').click()
-                page.locator('#game-intro').wait_for(state='visible',timeout=15000)
-                assert len(page.locator('#intro-game-how').inner_text())>10
-                page.locator('#game-start').click()
+                assert page.locator('#game-intro').is_hidden(),'game must open directly'
                 page.locator('#game-loading').wait_for(state='hidden',timeout=30000)
                 f=page.frame_locator('iframe')
                 # Original 3D/Phaser builds render a canvas; Doku is a DOM board.
@@ -99,14 +97,19 @@ def main():
                 # Actual source assets have loaded; any failed local asset or unhandled exception fails this game.
                 page.wait_for_timeout(450)
                 if problems or failed:raise RuntimeError(str({'errors':problems,'http':failed}))
-                page.locator('#back').click();page.locator('#catalog').wait_for(state='visible')
+                page.locator('#back').click();page.locator('#exit-confirm').wait_for(state='visible',timeout=3000)
+                page.locator('#exit-no').click();page.locator('#exit-confirm').wait_for(state='hidden',timeout=3000)
+                assert page.locator('#player').is_visible(),'No must stay in game'
+                page.locator('#back').click();page.locator('#exit-yes').click();page.locator('#catalog').wait_for(state='visible')
                 assert page.locator('iframe').count()==0
                 row['ok']=True
                 print('PASS',id,flush=True)
             except Exception as e:
                 row['error']=str(e)[:1500]
                 print('FAIL',id,row['error'],flush=True)
-                if page.locator('#back').is_visible():page.locator('#back').click()
+                if page.locator('#back').is_visible():
+                    page.locator('#back').click()
+                    if page.locator('#exit-confirm').is_visible():page.locator('#exit-yes').click()
                 else:page.goto(url);page.locator('#enter').click()
             results.append(row)
         page.set_viewport_size({'width':320,'height':568})
@@ -120,7 +123,6 @@ def main():
         page.locator('#shop-open').click();page.locator('[data-item=keeper]').click();page.locator('#buy-gold').click();assert page.locator('#equip-item').is_disabled()
         page.locator('#tab-dyes').click();page.locator('[data-item=ocean]').click();assert page.locator('#buy-gold').is_disabled();page.locator('#shop-close').click()
         page.goto(url+'?testads=1#billiards')
-        page.locator('#game-intro').wait_for(state='visible',timeout=15000);page.locator('#game-start').click()
         page.locator('#game-loading').wait_for(state='hidden',timeout=30000)
         page.wait_for_function("document.querySelector('iframe')?.contentWindow?.Club?.started===true",timeout=30000)
         fr=page.frames[-1]
@@ -133,12 +135,12 @@ def main():
         page.locator('.club-ad-preview button').click()
         assert fr.evaluate("window.__short") is False
         assert fr.evaluate("window.Club.ads.show('rewardedInterstitial')") is True
-        page.locator('#back').click()
+        page.locator('#back').click();page.locator('#exit-yes').click()
         assert page.locator('iframe').count()==0
         # Opt-in ad unlock test and actual subsequent game costume selection.
         page.locator('#shop-open').click();page.locator('#tab-dyes').click();page.locator('[data-item=ocean]').click();page.locator('#buy-ad').click();page.locator('.club-ad-preview button').click();assert page.locator('#buy-ad').is_visible()
         page.locator('#buy-ad').click();page.locator('#equip-item').wait_for(state='visible',timeout=8000);assert page.locator('#equip-item').is_disabled();page.locator('#shop-close').click()
-        page.locator('[data-game=volley]').click();page.locator('#game-start').click();page.locator('#game-loading').wait_for(state='hidden',timeout=30000)
+        page.locator('[data-game=volley]').click();page.locator('#game-loading').wait_for(state='hidden',timeout=30000)
         assert page.frames[-1].evaluate("Club.cosmetics.current().signature")=='keeper:ocean'
         print('PASS shared wallet, live wardrobe, common controls, two ad types and cancelable cosmetic unlock',flush=True)
         browser.close()

@@ -29,3 +29,7 @@ Kaynak depolar özel olduğundan normal CI, koleksiyondaki sürümleri doğrular
 Ortak altın hesabı `web/economy.js`: başarıyla kazanılmış altın tüm oyunlardan aynı havuza aktarılır; gerçek banka parası harcanmaz. Dört kostüm, sekiz renk ve 32 kombinasyon; altınla veya doğrulanmış ödüllü reklamla açılır. Günlük bir ücretsiz ve en çok dört isteğe bağlı reklamlı hazine. Tarayıcıda gerçek reklam yok; `?testads=1` açık, iptal edilebilir test simülasyonu. Her oyun ortak tanıtım, üç ses kademesi, ana menü ve gerçek simülasyon duraklatma kontrolüne sahiptir. Yeni 12 ikon gerçek alfa bitmap.
 
 15 önceden 3D oyunun çalışır durumdaki koleksiyon bundle'ları, özel depo kaynaklarını yayımlamadan SHA256 doğrulamalı bsdiff deltalarıyla yenilenir. CI `tools/apply_visual_deltas.py` ile mevcut koleksiyon kopyalarını doğrular ve günceller; özgün kaynak depolar değişmez. 5 diğer oyunun 3D sahne kaynakları bu koleksiyonda geliştirilir.
+
+## v0.7 — Direkt açılış, ev onayı
+
+Katalogda oyuna dokununca ara ekran (OYNA kartı) gösterilmez, oyun direkt yüklenir. Oyundaki üst ev düğmesi (ve duraklatma panelindeki Oyunlar) oyunu duraklatıp ortak evet/hayır sorusu açar: Evet `assets/ui/home.webp`, Hayır `assets/ui/close.webp`; Hayır ya da Esc oyunu kaldığı yerden sürdürür. Yükleme sırasındaki İptal ve tarayıcı geri tuşu sormadan çıkar. Tik (onay) simgesi koleksiyonda yok.
