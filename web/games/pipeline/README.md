@@ -31,3 +31,6 @@ Development: npm ci, npm test, npm run build, npm run check (CHROME_PATH), npx c
 
 ## v1.2.1 — crash fix
 - v1.2.0 named its new route helpers `Vx`/`Wx`, which the minified bundle already uses for three.js constants (`Vx=0`, `Wx=1007`); the later `var` assignment replaced the functions, so starting a stage threw "Vx is not a function". Helpers renamed to `pfYol`/`pfRota`.
+
+## v1.2.2 — win pause
+- When water reaches the drain the stage is saved at once, but the result screen waits 2 seconds so the full water path and the blue drain stay visible first.
