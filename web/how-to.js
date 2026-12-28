@@ -1,7 +1,7 @@
 export default {
  billiards:{tr:'Popeye beyaz topa tekme atar: yönü nişanla, gücü ayarla ve topları ceplere gönder. Bölümü bitirince altın kazan.',en:'Popeye kicks the white ball: aim, choose your power and sink the balls. Clear the stage to earn gold.'},
  bowling:{tr:'Topu hizala, kuvvetini ayarla ve lobutları devirmeye çalış.',en:'Line up the ball, choose power and knock down the pins.'},
- golf:{tr:'Topu deliğe doğru nişanla. Engellerden kaçın, mümkün olduğunca az vuruşla bitir.',en:'Aim for the hole, avoid obstacles and finish in as few strokes as possible.'},
+ golf:{tr:'Popeye topa tekme atar: deliğe doğru nişanla. Engellerden kaçın, mümkün olduğunca az vuruşla bitir.',en:'Popeye kicks the ball: aim for the hole, avoid obstacles and finish in as few strokes as possible.'},
  darts:{tr:'Hedefe nişan al ve dartı fırlat. Yüksek puanlı bölgelere vurmaya çalış.',en:'Aim and release the dart. Target high-scoring segments.'},
  puck:{tr:'Diski sopanla karşı kaleye gönder, kendi kaleni koru.',en:'Use your striker to send the puck into the opponent’s goal and defend yours.'},
  volley:{tr:'Sağa sola hareket et, zıpla ve topu filenin üzerinden rakip sahaya gönder.',en:'Move, jump and hit the ball over the net into your opponent’s court.'},

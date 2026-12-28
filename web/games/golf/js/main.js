@@ -77,6 +77,7 @@ function startHole(again = false) {
   g.anchorHad = anchors.has(idx);
   g.last = [...def.tee];
   g.aim = null;
+  g.kick = null;
   g.pop = { state: 'idle', until: 0 };
   g.offer = null;
   g.result = null;
@@ -141,9 +142,19 @@ function events(e, d) {
     v.burst('spark', g.ball.x, g.ball.y, 16, 200, 0.6);
   } else if (e === 'gull') audio.play('bumper', 0.6, 1.5);
 }
+// Popeye kicks the ball: the shot leaves his foot after a short swing (g.phase 'kick').
+const KICK_T = 0.1;
 function takeShot(angle, power) {
   const g = game;
   if (power <= 0) return;
+  g.kick = { t: KICK_T, d: KICK_T, angle, power };
+  g.phase = 'kick';
+  g.aim = null;
+  pose('swing', 0.9);
+}
+function kickShot(angle, power) {
+  const g = game;
+  g.kick = null;
   g.last = [g.ball.x, g.ball.y];
   const sup = g.superNext;
   g.superNext = false;
@@ -153,7 +164,6 @@ function takeShot(angle, power) {
   g.aim = null;
   cam.manual = false;
   g.offer = null;
-  pose('swing', 0.9);
   audio.play(power > 0.55 ? 'drive' : 'putt', 0.5 + power * 0.5);
   navigator.vibrate?.(15);
 }
@@ -746,6 +756,9 @@ function update(dt) {
     cam.y = cy + (ty - 60 - cy) * e;
     cam.z = g.zoom;
     if (k >= 1) g.phase = 'aim';
+  } else if (g.phase === 'kick') {
+    g.kick.t -= dt;
+    if (g.kick.t <= 0) kickShot(g.kick.angle, g.kick.power);
   } else if (g.phase === 'roll') {
     acc += dt;
     while (acc >= C.step) {

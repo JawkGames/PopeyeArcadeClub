@@ -5,6 +5,7 @@ import { Hero } from './rig/view/hero.js';
 import { loadModels } from './rig/view/models.js';
 import { uni } from './rig/view/clay.js';
 import {decorateHarbor} from './club-decor.js';
+import {kickStep,kickHero,kickFacing} from './kick.js';
 import {Athlete} from './athlete.js';
 export { T };
 let rig;
@@ -134,8 +135,8 @@ function shapePoints(s){if(s[0]==='r')return [[s[1],s[2]],[s[1]+s[3],s[2]],[s[1]
 function ping(Tm,period,phase=0){const t=((Tm/period+phase)%1+1)%1,u=t<.5?t*2:2-t*2;return u*u*(3-2*u)}
 function posMover(m,t){if(m.t==='arm')return{a:(m.phase||0)+m.speed*t};if(m.t==='gate')return{a:m.a0+(m.a1-m.a0)*ping(t,m.period,m.phase||0)};const q=ping(t,m.period||3,m.phase||0);return{x:m.x1+(m.x2-m.x1)*q,y:m.y1+(m.y2-m.y1)*q,up:q}}
 export class Golf3D extends Scene3D{
- constructor(w,h,physics){super(w,h);this.physics=physics;this.level=null;this.player=createHero(this.dynamic,110);this.player.root.rotation.x=-.48;this.ball=ball(this.dynamic,0,9,0,9,M.white);this.movers=[]}
- build(H){clear(this.fixed);this.level=H;const g=this.fixed,d=H.def;
+ constructor(w,h,physics){super(w,h);this.physics=physics;this.level=null;this.kk={};this.player=createHero(this.dynamic,110);this.player.root.rotation.x=-.48;this.ball=ball(this.dynamic,0,9,0,9,M.white);this.movers=[]}
+ build(H){clear(this.fixed);this.level=H;this.kk={};const g=this.fixed,d=H.def;
    harborWater(g,H.w/2,-13,H.h*Z/2,H.w+1000,(H.h+1200)*Z,Math.round(H.h));
    shapeMesh(g,d.fair,7,M.edge,-8);shapeMesh(g,d.fair,1,M.grass,-.8);
    // Raised golf fringe, flag and lush landscape on separate non-playable islands.
@@ -162,8 +163,10 @@ export class Golf3D extends Scene3D{
  }
  draw(game,cam,clock,ctx){if(this.level!==game.H)this.build(game.H);this.ground(cam.x,cam.y,cam.z);const b=game.ball;this.ball.position.set(b.x,9+(b.z||0),b.y*Z);this.ball.visible=(b.sunk||0)<.99;this.ball.scale.setScalar(9*(1-(b.sunk||0)*.65));if(this.spinach)this.spinach.visible=!b.gotSpinach&&!game.spinachUsed;if(this.anchor){this.anchor.visible=!b.gotAnchor&&!game.anchorHad;this.anchor.rotation.y=clock*2.5}
  for(const z of this.waves){const [_,x,y,w,h]=this.physics.zoneShape(game.H,z.zn,game.T);z.o.position.set(x+w/2,1.7,(y+h/2)*Z);z.o.scale.set(w,.7,h*Z)}for(const a of this.movers){const m=a.m,p=this.physics.pose(m,game.T);if(a.arms){let arms=this.physics.moverGeom(m,game.T).arms;a.arms.forEach((obj,i)=>{const[x0,y0,x1,y1]=arms[i];updateBeam(obj,pt(x0,y0,10),pt(x1,y1,10),m.w||10)})}else if(m.t==='bridge'){a.o.rotation.x=(p.up||0)*.8}else if(Number.isFinite(p.x))a.o.position.set(p.x,m.t==='gull'&&p.fly?45:0,p.y*Z);}
- // Caddy at the tee, outside the ball's collision path.
- let heroX=b.x+(b.x<game.H.w*.5?56:-56);heroAt(this.player,heroX,1,(b.y+52)*Z,b.sunk?'win':b.moving?'run':'idle',b.x<game.H.w*.5?-1:1,.016,b.super?1:0);this.player.root.visible=true;this.render(ctx)}
+ // Popeye kicks the ball: walks to it, stands behind the shot, watches it roll (shared kick.js).
+ const ang=game.aim?game.aim.angle:game.kick?game.kick.angle:Math.atan2(game.H.cup[1]-b.y,game.H.cup[0]-b.x),dt=Math.min(.05,Math.max(0,clock-(this.lastClock??clock)));this.lastClock=clock;
+ kickStep(this.kk,dt,{S:110/2.1,bx:b.x,bz:b.y*Z,br:9,aim:kickFacing(Math.cos(ang),Math.sin(ang)*Z),ready:game.phase==='aim',holding:!!game.aim,charge:game.aim?.power||0,strike:game.phase==='kick'&&game.kick?1-game.kick.t/game.kick.d:null,busy:game.phase!=='aim'&&game.phase!=='kick',win:!!b.sunk,floor:()=>1});
+ kickHero(this.player,this.kk,dt,b.super?1:0);this.player.root.visible=true;this.render(ctx)}
 }
 export class Volley3D extends Scene3D{
  constructor(w,h){super(w,h);this.K=.95;this.GY=612;this.front(0,(this.GY-h/2)/this.K,this.K);this.player=createHero(this.dynamic,200);this.opponent=new Athlete({kit:'volley'});this.dynamic.add(this.opponent.root);this.lastClock=0;this.ball=ball(this.dynamic,0,300,0,27,M.white);this.theme=-1;this.coast=new T.TextureLoader().load(new URL('../games/volley/assets/coast.webp',import.meta.url).href);this.coast.colorSpace=T.SRGBColorSpace;this.coastMaterial=new T.MeshBasicMaterial({map:this.coast,transparent:true,depthWrite:false});this.fireMaterial=mat('#ffb433');this.stripes=[];for(const a of [0,PI/2,PI]){const t=mesh(this.ball,new T.TorusGeometry(1,.04,10,32),a===0?M.red:M.navy);t.rotation.set(a,PI/3,0);this.stripes.push(t)}this.ball.scale.setScalar(27)}

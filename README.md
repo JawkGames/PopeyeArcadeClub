@@ -65,3 +65,6 @@ Yılan oyununda baştaki Popeye dört yönün hepsinde tam gittiği yöne bakara
 - Ana sayfa (`home.mp3`) ve 20 oyunun her biri için oyun türüne/atmosferine özel bestelenmiş, kusursuz döngülenen 21 çok enstrümanlı müzik (`web/assets/audio/music/*.mp3`) üretildi.
 - 76 adet oyuna özel ses efekti (`web/assets/audio/sfx/*.mp3`) CC0 kaynaklardan (Wyzowl SFX Kit, Kenney Impact / Interface / Digital Audio) ve katmanlı akustik/foley mikslerinden derlendi; 15 3D oyunun eski bipleyen müzik ve efektleri, Köstebek'in sentetik efektleri ve Kafa Topu / Voleybol / Golf / Yılan müzikleri yeni sisteme bağlandı.
 - Tüm 3D oyunların `main.js` dosyaları doğrudan güncel olduğundan `tools/visual-deltas/manifest.json` temizlendi.
+
+## v0.7.2 — Ortak tekme (bilardo + mini golf)
+`src/club3d/kick.js` (`kickStep` / `kickHero`, build: `web/club3d/kick.js`) top oyunlarında Popeye'nin ortak davranışıdır: top dururken topa yürür, vuruş yönünün arkasına döner, nişanda sağ ayak geride (güç arttıkça daha geri), vuruşta 0,1 sn tekme, sonra yerinde kalıp topu izler. Poz `hero.js` `case "kick"` (`wind`, `strike`). Mini golf (`Golf3D`) doğrudan, bilardo (klasik betik) `import("../../club3d/kick.js")` ile kullanır; bilardo kendi Hero kopyasında aynı pozu taşır. Oyun tarafında vuruş 0,1 sn gecikir (golf `g.phase='kick'`, bilardo `kickT`) ki top ayaktan çıksın.

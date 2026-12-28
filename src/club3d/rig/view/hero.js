@@ -51,6 +51,11 @@ export class Hero {
     this.phase += dt * (3.6 + v * 1.75); const p = this.phase, S = sin(p), Co = cos(p);
     this.set("hips"); this.set("spine"); this.set("chest"); this.set("neck"); this.set("head");
     switch (st) {
+      case "kick": { // ball games: wind = leg drawn back (0..1), strike = swing through (0..1)
+        const w = h.wind || 0, k = h.strike || 0, m = (x, y) => x + (y - x) * k;
+        this.leg("R", m(-0.55 - 0.6 * w, 1.15), m(1.3 + 0.5 * w, 0.15), 0.04, m(0.5, -0.15)); this.leg("L", 0.14, 0.3, 0.06, 0);
+        this.arm("L", m(-0.6, 0.3), 0.95, 0.45); this.arm("R", m(0.45, -0.4), 0.75, 0.5);
+        this.set("spine", 0.08, m(0.12, -0.18)); this.set("chest", 0.05); this.set("head", 0.34); yaw = 0; rate = k > 0 ? 60 : 20; break; }
       case "run": {
         const k = clamp(v / 5.7, 0.35, 1.15);
         this.leg("L", S * 0.95 * k + 0.12, max(0, -Co) * 1.45 * k + 0.12, 0, S * -0.25); this.leg("R", -S * 0.95 * k + 0.12, max(0, Co) * 1.45 * k + 0.12, 0, S * 0.25);

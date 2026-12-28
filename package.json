@@ -6,7 +6,7 @@
   "scripts": {
     "serve": "python3 -m http.server 8000 -d web",
     "test": "python3 tools/test_collection.py",
-    "build:3d": "node -e \"require('fs').rmSync('web/club3d',{recursive:true,force:true})\" && esbuild src/club3d/world.js src/club3d/headball.js src/club3d/wardrobe.js --bundle --minify --format=esm --target=es2020 --outdir=web/club3d --splitting",
+    "build:3d": "node -e \"require('fs').rmSync('web/club3d',{recursive:true,force:true})\" && esbuild src/club3d/world.js src/club3d/headball.js src/club3d/wardrobe.js src/club3d/kick.js --bundle --minify --format=esm --target=es2020 --outdir=web/club3d --splitting",
     "build:ads": "esbuild src/ads/runtime.js --bundle --minify --format=esm --target=es2020 --outfile=web/club-ads.js",
     "test:ads": "node --test tools/ads.test.mjs",
     "prepare:android": "node scripts/prepare-android.mjs",
