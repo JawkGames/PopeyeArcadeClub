@@ -53,3 +53,6 @@ Kafa Topu ve Voleybol'daki rakip tek ortak karakterdir: `src/club3d/athlete.js` 
 
 ## v0.7.3 — Rafting: oturan kürekçi
 Rafting'de Popeye artık botta ayakta değil, arka oturakta oturup iki küreği iki eliyle sırayla (sağ-sol) çeker. Kürekler bot kenarındaki pirinç ıskarmozlardan geçer, sapı Popeye'nin elinde durur (her karede el konumundan hesaplanır). Hızlanınca çekiş hızlanır, frende geri çeker, dönülen yönün tersindeki kürek daha geniş çeker, çarpınca geriye sarsılır. Ortak `models.bin` değişmedi; poz yalnız `web/games/rapids/main.js` içindeki "row" durumudur. Bu yüzden `rapids` visual-delta satırı kaldırıldı.
+
+## v0.7.3 — Boru Bulmacası v1.2.0
+Bölüm su gidere ulaşınca biter (bütün boruları doldurma şartı kalktı). 30. bölümden sonra pompa-gider yolu kademeli uzar. Koleksiyonda 20 oyunun hepsi kendi giriş menüsü olmadan direkt açılır (`window.Club` + `Club.ready()`); oyun klasörlerindeki kendi menüleri yalnız tek başına açılan sayfada görünür.
