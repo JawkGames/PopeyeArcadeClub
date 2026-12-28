@@ -5,6 +5,7 @@ import { Hero } from './rig/view/hero.js';
 import { loadModels } from './rig/view/models.js';
 import { uni } from './rig/view/clay.js';
 import {decorateHarbor} from './club-decor.js';
+import {Athlete} from './athlete.js';
 export { T };
 let rig;
 export function loadRig(){if(!rig){uni.uFogD.value.set(1e5,2e5,0);rig=loadModels(new URL('../games/billiards/assets/',import.meta.url).href)}return rig}
@@ -165,7 +166,7 @@ export class Golf3D extends Scene3D{
  let heroX=b.x+(b.x<game.H.w*.5?56:-56);heroAt(this.player,heroX,1,(b.y+52)*Z,b.sunk?'win':b.moving?'run':'idle',b.x<game.H.w*.5?-1:1,.016,b.super?1:0);this.player.root.visible=true;this.render(ctx)}
 }
 export class Volley3D extends Scene3D{
- constructor(w,h){super(w,h);this.K=.95;this.GY=612;this.front(0,(this.GY-h/2)/this.K,this.K);this.player=createHero(this.dynamic,200);this.opponent=rival(this.dynamic,165,'#e03f4e','captain');this.ball=ball(this.dynamic,0,300,0,27,M.white);this.theme=-1;this.coast=new T.TextureLoader().load(new URL('../games/volley/assets/coast.webp',import.meta.url).href);this.coast.colorSpace=T.SRGBColorSpace;this.coastMaterial=new T.MeshBasicMaterial({map:this.coast,transparent:true,depthWrite:false});this.fireMaterial=mat('#ffb433');this.stripes=[];for(const a of [0,PI/2,PI]){const t=mesh(this.ball,new T.TorusGeometry(1,.04,10,32),a===0?M.red:M.navy);t.rotation.set(a,PI/3,0);this.stripes.push(t)}this.ball.scale.setScalar(27)}
+ constructor(w,h){super(w,h);this.K=.95;this.GY=612;this.front(0,(this.GY-h/2)/this.K,this.K);this.player=createHero(this.dynamic,200);this.opponent=new Athlete({kit:'volley'});this.dynamic.add(this.opponent.root);this.lastClock=0;this.ball=ball(this.dynamic,0,300,0,27,M.white);this.theme=-1;this.coast=new T.TextureLoader().load(new URL('../games/volley/assets/coast.webp',import.meta.url).href);this.coast.colorSpace=T.SRGBColorSpace;this.coastMaterial=new T.MeshBasicMaterial({map:this.coast,transparent:true,depthWrite:false});this.fireMaterial=mat('#ffb433');this.stripes=[];for(const a of [0,PI/2,PI]){const t=mesh(this.ball,new T.TorusGeometry(1,.04,10,32),a===0?M.red:M.navy);t.rotation.set(a,PI/3,0);this.stripes.push(t)}this.ball.scale.setScalar(27)}
  build(theme){this.theme=theme;clear(this.fixed);let g=this.fixed;this.scene.background=new T.Color(['#68cbfa','#66dce8','#ffba77','#93cafa','#71b8f4','#75ded4'][theme%6]);box(g,0,-12,10,1560,24,830,M.sand);harborWater(g,0,-20,-540,2500,820,theme+41);box(g,0,.2,0,1200,.4,340,M.cream);box(g,0,1,-165,1200,2,5,M.navy);box(g,0,1,165,1200,2,5,M.navy);
  // Actual net and court lines follow the original plane.
  const net=group(g);net.rotation.y=.33;for(let z of [-85,85])cylinder(net,0,111,z,7,222,M.navy);for(let y=18;y<222;y+=15)beam(net,[0,y,-85],[0,y,85],1.8,M.white);for(let z=-80;z<=80;z+=12)beam(net,[0,0,z],[0,222,z],1.5,M.white);beam(net,[0,222,-90],[0,222,90],6,M.red);
@@ -179,7 +180,7 @@ export class Volley3D extends Scene3D{
  for(let i=0;i<3;i++)positions.push({type:'cloud',x:-610+i*580,y:352+(i%2)*44,z:-570,scale:35+(i%2)*8});
  decorateHarbor(T,g,{positions,seed:theme+1});
  }
- draw(g,clock,ctx){if(this.theme!==g.theme)this.build(g.theme);const w=g.w;let a=w.players[0],b=w.players[1];heroAt(this.player,a.x,a.y*1.018,0,a.ground?(Math.abs(a.vx)>40?'run':'idle'):'jump',Math.sign(a.face)||1,.016,a.superArmed?1:0);this.opponent.position.set(b.x,b.y*1.018,0);this.opponent.rotation.y=b.face*.45;this.opponent.rotation.z=b.ground?Math.sin(clock*9)*Math.min(.13,Math.abs(b.vx)/1600):-.06;this.ball.position.set(w.ball.x,w.ball.y*1.018,0);this.ball.rotation.z=w.ball.ang||0;this.ball.material=w.ball.fire?this.fireMaterial:M.white;this.render(ctx)}
+ draw(g,clock,ctx){if(this.theme!==g.theme)this.build(g.theme);const w=g.w;let a=w.players[0],b=w.players[1];heroAt(this.player,a.x,a.y*1.018,0,a.ground?(Math.abs(a.vx)>40?'run':'idle'):'jump',Math.sign(a.face)||1,.016,a.superArmed?1:0);const dt=Math.min(.05,Math.max(0,clock-this.lastClock));this.lastClock=clock;const pt=w.phase==='point'||w.phase==='over';this.opponent.root.position.set(b.x,b.y*1.018,0);this.opponent.update(dt,{vx:b.vx,vy:b.vy,ground:b.ground,face:b.face,hit:b.hitT||0,spike:!b.ground,cheer:pt&&w.pointTo===1,sad:pt&&w.pointTo===0});this.ball.position.set(w.ball.x,w.ball.y*1.018,0);this.ball.rotation.z=w.ball.ang||0;this.ball.material=w.ball.fire?this.fireMaterial:M.white;this.render(ctx)}
 }
 class Board3D extends Scene3D{
  constructor(scene,container){super(scene.scale.width,720);this.origin=scene;this.container=container;this.r.domElement.className='club-world3d';container.append(this.r.domElement);this.lastW=scene.scale.width;this.marks=group(this.dynamic);this.hero=createHero(this.dynamic,75);this.hero.root.rotation.x=-.48;window.addEventListener('pagehide',()=>this.r.dispose(),{once:true});}

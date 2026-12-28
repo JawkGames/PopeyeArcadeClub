@@ -39,3 +39,7 @@ Ortak `models.bin` (15 3D oyunun `assets/` kopyası + `club3d` bunu billiards'ta
 
 ## v0.7.2 — Boru Bulmacası v1.1.1
 Sabit pompa/gider boruları altın halkalı; sabit boruya dokununca açıklama çıkar, su gidere ulaşınca gider borusu maviye döner ve "sızıntıları kapat, bütün borular mavi olsun" uyarısı gösterilir. Kurallar ve bölümler aynı (sonsuz). `pipeline` visual-delta satırı kaldırıldı (main.js doğrudan güncel).
+
+## v0.7.3 — Rakip karakter: Kaptan
+
+Kafa Topu ve Voleybol'daki rakip tek ortak karakterdir: `src/club3d/athlete.js` (`new Athlete({kit})`). Eklemli 3D gövde (kalça, diz, ayak bileği, omuz, dirsek, bilek), sakallı yüz, kırpılan göz kapakları, koşu / zıplama / vole / smaç / manşet / sevinç / üzüntü pozları. Kıyafet `KITS` tablosundan gelir: `football` (forma, numara, şort, tozluk, krampon, kaptan pazubendi), `volley` (atlet, şort, dizlik, spor ayakkabı, saç bandı, bileklik). Yeni kıyafet = `KITS`'e yeni satır.
