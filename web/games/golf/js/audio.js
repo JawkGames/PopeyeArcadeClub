@@ -42,22 +42,25 @@ export const audio = {
     this.music = c.createGain();
     this.music.connect(c.destination);
     this.music.gain.value = this.mode ? 0 : 0.22;
-    fetch('assets/sounds/tide.ogg')
-      .then((r) => r.arrayBuffer())
-      .then((b) => c.decodeAudioData(b))
-      .then((buffer) => {
-        const loop = (this.loop = c.createBufferSource());
-        loop.buffer = buffer;
-        loop.loop = true;
-        loop.playbackRate.value = this.rate;
-        loop.connect(this.music);
-        loop.start();
-      })
-      .catch(() => {});
+    if (!window.Club?.enabled) {
+      fetch('assets/sounds/tide.ogg')
+        .then((r) => r.arrayBuffer())
+        .then((b) => c.decodeAudioData(b))
+        .then((buffer) => {
+          const loop = (this.loop = c.createBufferSource());
+          loop.buffer = buffer;
+          loop.loop = true;
+          loop.playbackRate.value = this.rate;
+          loop.connect(this.music);
+          loop.start();
+        })
+        .catch(() => {});
+    }
   },
   // her parkurun kendi müzik hızı / tonu
   course(rate) {
     this.rate = rate;
+    if (window.Club?.enabled) window.Club.musicRate?.(rate);
     if (this.loop) this.loop.playbackRate.setTargetAtTime(rate, this.ctx.currentTime, 0.4);
   },
   cycle() {

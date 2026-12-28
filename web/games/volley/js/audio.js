@@ -27,16 +27,18 @@ export const audio = {
     this.music = c.createGain();
     this.music.connect(c.destination);
     this.sync();
-    load('tide')
-      .then((buffer) => {
-        const loop = (this.loop = c.createBufferSource());
-        loop.buffer = buffer;
-        loop.loop = true;
-        loop.playbackRate.value = 1.08;
-        loop.connect(this.music);
-        loop.start();
-      })
-      .catch(() => {});
+    if (!window.Club?.enabled) {
+      load('tide')
+        .then((buffer) => {
+          const loop = (this.loop = c.createBufferSource());
+          loop.buffer = buffer;
+          loop.loop = true;
+          loop.playbackRate.value = 1.08;
+          loop.connect(this.music);
+          loop.start();
+        })
+        .catch(() => {});
+    }
   },
   cycle() {
     this.mode = (this.mode + 1) % 3;
@@ -56,7 +58,9 @@ export const audio = {
   },
   // hakem düdüğü: iki tonlu, titreşimli kısa sinyal
   whistle(len = 0.32, vol = 0.22) {
-    if (this.blockers.size || this.mode === 2 || !this.ctx) return;
+    if (this.blockers.size || this.mode === 2) return;
+    if (window.Club?.enabled && window.Club.sfx?.('whistle', Math.min(1, vol * 3.8))) return;
+    if (!this.ctx) return;
     const c = this.ctx,
       t = c.currentTime,
       g = c.createGain(),

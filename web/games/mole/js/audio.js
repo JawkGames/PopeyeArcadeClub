@@ -186,8 +186,13 @@ export class AudioManager {
   }
 
   play(name, vol = 1, rate = 1) {
-    if (!this.ctx || this.settings.muted || this.hidden) return;
-    if (SYNTH[name]) return SYNTH[name](this.ctx, this.sfxGain, vol);
+    if (this.settings.muted || this.hidden) return;
+    if (SYNTH[name]) {
+      if (window.Club?.enabled && window.Club.sfx?.(name, vol, rate)) return;
+      if (!this.ctx) return;
+      return SYNTH[name](this.ctx, this.sfxGain, vol);
+    }
+    if (!this.ctx) return;
     const buf = this.buffers.get(name);
     if (!buf) return;
     const src = this.ctx.createBufferSource();
@@ -201,7 +206,7 @@ export class AudioManager {
   }
 
   music(buf) {
-    if (this.track) return;
+    if (window.Club?.enabled || this.track) return;
     const s = (this.track = this.ctx.createBufferSource());
     s.buffer = buf;
     s.loop = true;

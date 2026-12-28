@@ -109,7 +109,7 @@ export class AudioManager {
   }
 
   music(buf) {
-    if (this.track) return;
+    if (window.Club?.enabled || this.track) return;
     const s = (this.track = this.ctx.createBufferSource());
     s.buffer = buf;
     s.loop = true;

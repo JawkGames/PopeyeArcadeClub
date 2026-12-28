@@ -59,3 +59,9 @@ Bölüm su gidere ulaşınca biter (bütün boruları doldurma şartı kalktı).
 
 ## v0.7.5 — Yılan: Popeye gittiği yöne bakar
 Yılan oyununda baştaki Popeye dört yönün hepsinde tam gittiği yöne bakarak yürür (`src/club3d/world.js` `Snake3D.faceTo`). Model ileri ekseni +z; karakterin koşu pozundaki iç dönüşü (`hero.yaw`) kökte düşülür, dönüşlerde kısa yoldan yumuşak döner. Ortak `models.bin` değişmedi. `web/club3d` `npm run build:3d` ile yeniden üretildi.
+
+## v0.8 — Ortak müzik ve oyun içi ses sistemi
+- Tek veri tabanlı merkezi ses motoru `web/club-audio.js` eklendi (`ClubAudioGateway` üzerinden tüm oyunlarla paylaşılır; 3 kademeli hoparlör düğmesi, duraklatma, arka plan ve reklam susturma ile tam uyumludur).
+- Ana sayfa (`home.mp3`) ve 20 oyunun her biri için oyun türüne/atmosferine özel bestelenmiş, kusursuz döngülenen 21 çok enstrümanlı müzik (`web/assets/audio/music/*.mp3`) üretildi.
+- 76 adet oyuna özel ses efekti (`web/assets/audio/sfx/*.mp3`) CC0 kaynaklardan (Wyzowl SFX Kit, Kenney Impact / Interface / Digital Audio) ve katmanlı akustik/foley mikslerinden derlendi; 15 3D oyunun eski bipleyen müzik ve efektleri, Köstebek'in sentetik efektleri ve Kafa Topu / Voleybol / Golf / Yılan müzikleri yeni sisteme bağlandı.
+- Tüm 3D oyunların `main.js` dosyaları doğrudan güncel olduğundan `tools/visual-deltas/manifest.json` temizlendi.
