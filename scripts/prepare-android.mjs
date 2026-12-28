@@ -12,3 +12,4 @@ xml=xml.replace(/<application\b[^>]*>/,tag=>tag+'\n        <meta-data android:na
 if(!xml.includes('android.permission.AD_ID'))xml=xml.replace('<application','<uses-permission android:name="com.google.android.gms.permission.AD_ID" />\n    <application');
 if(!xml.includes(units.app))throw Error('Missing shared AdMob application ID');
 fs.writeFileSync(manifest,xml);
+const rules='android/app/proguard-rules.pro';if(fs.existsSync(rules)){const r=fs.readFileSync(rules,'utf8');if(!r.includes('ee.forgr.nativepurchases'))fs.appendFileSync(rules,'\n-keep class ee.forgr.nativepurchases.** { *; }\n')}

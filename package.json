@@ -14,10 +14,11 @@
     "test:daily": "node --test tools/daily.test.mjs"
   },
   "dependencies": {
-    "@capacitor/core": "^8.0.0",
-    "@capacitor/android": "^8.0.0",
-    "@capacitor/ios": "^8.0.0",
     "@capacitor-community/admob": "8.3.0",
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/ios": "^8.0.0",
+    "@capgo/native-purchases": "^8.9.16",
     "three": "0.170.0"
   },
   "devDependencies": {

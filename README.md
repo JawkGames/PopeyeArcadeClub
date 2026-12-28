@@ -74,3 +74,8 @@ Yılan oyununda baştaki Popeye dört yönün hepsinde tam gittiği yöne bakara
 - Kilitli karta dokununca kilit penceresi: ödüllü reklam (`rewarded` birimi, SDK "kazanıldı" + kapanış şart) izlenince oyun günün oyunu değişene kadar açık kalır ve hemen açılır. Tarayıcıda gerçek reklam yok: `?testads=1` ile test simülasyonu, yoksa hemen açılır (yalnız test için).
 - Yeni dönemde katalog ilk açıldığında "Günün Oyunu" ışık turu: 20 oyun simgesi üzerinde ışık gezer, yavaşlayıp bir oyunda durur; OYNA o oyunu açar. Dokunmak turu hızlandırır. Katalogda günün oyunu altın ışıklı kart + "GÜNÜN OYUNU" etiketi, üstte yenilenmeye kalan süre çipi; reklamla açılanlarda kalan süre.
 - Kilitli oyuna adres (`#id`) ile doğrudan girilemez, kilit penceresi açılır. `npm run test:daily` mantık testleri.
+
+## v0.9.1 — Tüm oyunları aç (tek seferlik satın alma)
+- `src/ads/purchase.js` (`iap`, `web/club-ads.js` paketinde; `@capgo/native-purchases`, InteractiveGame ile aynı akış): Google Play tüketilmeyen ürün **`tum_oyunlar`**, fiyat **1,99 USD** (Play Console'da kullanıcı oluşturur; fiyat mağazadan okunur, okunamazsa `$1.99` yazar). Satın alınınca 20 oyun kalıcı açık, banner ve geçiş reklamları kalkar (ödüllü reklamlar isteğe bağlı kalır), günün oyunu ışık turu gösterilmez. Kayıt `arcadeclub:all:v1`; açılışta sessiz kontrol, kilit penceresinde "Satın alımı geri yükle".
+- Kilit penceresi: Reklam izle · Günün oyununu oyna · ⭐ Tüm oyunları aç — fiyat · geri yükle. Tarayıcıda satın alma yok ("yalnız Play Store sürümünde" yazar).
+- `prepare:android` ProGuard dosyası varsa `ee.forgr.nativepurchases` keep kuralını ekler.

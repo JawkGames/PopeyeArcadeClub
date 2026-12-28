@@ -9,3 +9,4 @@ function preview(kind){return new Promise(resolve=>{
 })}
 export const broker=new ClubAdsBroker(AdMob,{native,test,preview,onBanner:h=>document.documentElement.style.setProperty('--club-banner-height',h+'px'),onPrivacy:required=>{const b=document.getElementById('club-privacy');if(b)b.hidden=!required}});
 export const isAndroid=native;
+export {iap,PRODUCT} from './purchase.js';
