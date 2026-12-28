@@ -78,6 +78,9 @@ if(process.env.KEYSTORE_PATH&&!g.includes('signingConfigs'))g=g.replace('    bui
     buildTypes {`).replace('minifyEnabled false','minifyEnabled false\n            signingConfig signingConfigs.release');
 g=g.replace(/(release\s*\{[^}]*?)minifyEnabled false/,'$1minifyEnabled true\n            shrinkResources true').replace("proguard-android.txt","proguard-android-optimize.txt");
 if(!/minifyEnabled true/.test(g))throw Error('R8 not enabled');
+// Play Console: yerel kod hata ayıklama sembolleri AAB'ye eklenir (eksik sembol uyarısı çıkmaz)
+if (!g.includes('debugSymbolLevel'))
+  g = g.replace(/defaultConfig\s*\{/, "$&\n        ndk { debugSymbolLevel 'FULL' }");
 fs.writeFileSync(gradle,g);
 const rules=app+'/proguard-rules.pro';const r=fs.existsSync(rules)?fs.readFileSync(rules,'utf8'):'';
 if(!r.includes('com.getcapacitor'))fs.writeFileSync(rules,r+`
