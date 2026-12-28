@@ -823,7 +823,7 @@ class Beach extends Phaser.Scene {
     THEMES.forEach((_, i) => v.background(i));
     this.game.events.on('postrender', () => tick(this.game.loop.delta));
     bind();
-    if(window.Club?.enabled){window.Club.bind({sound:m=>{audio.mode=m;save('sound',m);audio.sync();},unlock:()=>audio.init(),pause:()=>{if(mode==='play')pause()},resume:()=>{if(mode==='pause')pause()},status:()=>({sound:audio.mode,state:mode,three:!!v.club3d,outfit:v.club3d?.player?.outfit})});select(window.Club.settings.language==='tr'?'tr':'en');loadRig().then(()=>{v.club3d=new Volley3D(W,H);startGame('tour',beaten);window.Club.ready()}).catch(e=>window.Club.error(e));}
+    if(window.Club?.enabled){window.Club.bind({sound:m=>{audio.mode=m;save('sound',m);audio.sync();},unlock:()=>audio.init(),pause:()=>{if(mode==='play')pause()},resume:()=>{if(mode==='pause')pause()},status:()=>({sound:audio.mode,state:mode,three:!!v.club3d,outfit:v.club3d?.player?.outfit})});select((window.Club.settings.language||"en"));loadRig().then(()=>{v.club3d=new Volley3D(W,H);startGame('tour',beaten);window.Club.ready()}).catch(e=>window.Club.error(e));}
     ads.init(audio);
     setTimeout(() => document.getElementById('load')?.remove(), 250);
   }

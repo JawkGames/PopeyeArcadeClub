@@ -1,9 +1,29 @@
 import {G,newWorld,step,extend} from './physics.mjs';
 import {HeadballView} from '../../club3d/headball.js';
 const $=id=>document.getElementById(id),C=window.Club;
-const tr=C?.settings.language!=='en';const L=(a,b)=>tr?a:b;
-const text={stage:L('BÖLÜM','STAGE'),jump:L('ZIPLA','JUMP'),kick:L('ŞUT','KICK'),away:L('KAPTAN','CAPTAIN'),power:L('ISPANAK','SPINACH'),goal:L('GOOOL!','GOAL!'),concede:L('RAKİP GOL!','RIVAL GOAL!'),ready:L('HAZIR!','READY!'),golden:L('ALTIN GOL!','GOLDEN GOAL!'),win:L('MAÇ SENİN!','YOU WIN!'),lose:L('MAÇ BİTTİ','FULL TIME'),next:L('Sonraki bölüm','Next stage'),again:L('Tekrar oyna','Play again'),back:L('Oyunlara dön','Back to games'),extra:L('▶ Reklam izle · +18 saniye','▶ Watch ad · +18 seconds'),retry:L('Reklam hazır değil','Ad unavailable'),paused:L('DURAKLATILDI','PAUSED'),resume:L('Devam et','Resume')};
-document.documentElement.lang=tr?'tr':'en';['stage','jump','kick','power'].forEach(k=>$(k+'-label').textContent=text[k]);$('away-name').textContent=text.away;
+// 16 dil (koleksiyonun dili). Yeni yazı = K'ye anahtar + her satıra aynı sırada çeviri.
+const LANG=C?.settings.language||'tr';
+const K='stage jump kick away power goal concede ready golden win lose next again back extra retry paused resume'.split(' ');
+const ROWS={
+en:'STAGE|JUMP|KICK|CAPTAIN|SPINACH|GOAL!|RIVAL GOAL!|READY!|GOLDEN GOAL!|YOU WIN!|FULL TIME|Next stage|Play again|Back to games|▶ Watch ad · +18 seconds|Ad unavailable|PAUSED|Resume',
+tr:'BÖLÜM|ZIPLA|ŞUT|KAPTAN|ISPANAK|GOOOL!|RAKİP GOL!|HAZIR!|ALTIN GOL!|MAÇ SENİN!|MAÇ BİTTİ|Sonraki bölüm|Tekrar oyna|Oyunlara dön|▶ Reklam izle · +18 saniye|Reklam hazır değil|DURAKLATILDI|Devam et',
+es:'FASE|SALTA|CHUTA|CAPITÁN|ESPINACA|¡GOOOL!|¡GOL RIVAL!|¡LISTO!|¡GOL DE ORO!|¡GANASTE!|FINAL|Siguiente fase|Jugar otra vez|Volver a los juegos|▶ Ver anuncio · +18 segundos|Anuncio no disponible|PAUSA|Continuar',
+fr:'NIVEAU|SAUTE|TIRE|CAPITAINE|ÉPINARDS|BUT !|BUT ADVERSE !|PRÊT !|BUT EN OR !|GAGNÉ !|FIN DU MATCH|Niveau suivant|Rejouer|Retour aux jeux|▶ Voir une pub · +18 secondes|Pub indisponible|PAUSE|Reprendre',
+de:'STUFE|SPRING|SCHUSS|KAPITÄN|SPINAT|TOR!|GEGENTOR!|BEREIT!|GOLDEN GOAL!|GEWONNEN!|ABPFIFF|Nächste Stufe|Nochmal spielen|Zurück zu den Spielen|▶ Werbung ansehen · +18 Sekunden|Werbung nicht verfügbar|PAUSE|Weiter',
+pt:'FASE|PULE|CHUTE|CAPITÃO|ESPINAFRE|GOOOL!|GOL DO RIVAL!|PRONTO!|GOL DE OURO!|VOCÊ VENCEU!|FIM DE JOGO|Próxima fase|Jogar de novo|Voltar aos jogos|▶ Ver anúncio · +18 segundos|Anúncio indisponível|PAUSADO|Continuar',
+ru:'УРОВЕНЬ|ПРЫЖОК|УДАР|КАПИТАН|ШПИНАТ|ГОЛ!|ГОЛ СОПЕРНИКА!|ГОТОВ!|ЗОЛОТОЙ ГОЛ!|ПОБЕДА!|МАТЧ ОКОНЧЕН|Следующий уровень|Играть снова|К играм|▶ Реклама · +18 секунд|Реклама недоступна|ПАУЗА|Продолжить',
+id:'TAHAP|LOMPAT|TENDANG|KAPTEN|BAYAM|GOL!|GOL LAWAN!|SIAP!|GOL EMAS!|KAMU MENANG!|WAKTU HABIS|Tahap berikutnya|Main lagi|Kembali ke game|▶ Tonton iklan · +18 detik|Iklan tidak tersedia|JEDA|Lanjut',
+vi:'MÀN|NHẢY|SÚT|ĐỘI TRƯỞNG|RAU BINA|VÀO!|ĐỐI THỦ GHI BÀN!|SẴN SÀNG!|BÀN THẮNG VÀNG!|BẠN THẮNG!|HẾT GIỜ|Màn tiếp theo|Chơi lại|Về danh sách trò chơi|▶ Xem quảng cáo · +18 giây|Không có quảng cáo|TẠM DỪNG|Tiếp tục',
+ja:'ステージ|ジャンプ|キック|キャプテン|ほうれん草|ゴール！|相手のゴール！|レディ！|ゴールデンゴール！|勝利！|試合終了|次のステージ|もう一度|ゲーム一覧へ|▶ 広告を見る · +18秒|広告を利用できません|一時停止|再開',
+zh:'关卡|跳跃|射门|船长|菠菜|进球！|对手进球！|准备！|金球！|你赢了！|全场结束|下一关|再玩一次|返回游戏|▶ 看广告 · +18 秒|广告不可用|已暂停|继续',
+ko:'스테이지|점프|킥|캡틴|시금치|골!|상대 골!|준비!|골든 골!|승리!|경기 종료|다음 스테이지|다시 하기|게임으로 돌아가기|▶ 광고 보기 · +18초|광고를 볼 수 없어요|일시 정지|계속',
+hi:'स्टेज|कूदें|किक|कप्तान|पालक|गोल!|विरोधी का गोल!|तैयार!|सुनहरा गोल!|आप जीते!|मैच ख़त्म|अगला स्टेज|फिर खेलें|गेम पर लौटें|▶ विज्ञापन देखें · +18 सेकंड|विज्ञापन उपलब्ध नहीं|रुका हुआ|जारी रखें',
+ar:'المرحلة|اقفز|سدّد|القبطان|السبانخ|هدف!|هدف للخصم!|استعد!|الهدف الذهبي!|فزت!|انتهت المباراة|المرحلة التالية|العب مجددًا|العودة إلى الألعاب|▶ شاهد إعلانًا · +18 ثانية|الإعلان غير متاح|متوقف مؤقتًا|متابعة',
+bn:'ধাপ|লাফাও|কিক|ক্যাপ্টেন|পালং|গোল!|প্রতিপক্ষের গোল!|প্রস্তুত!|সোনালি গোল!|তুমি জিতেছ!|খেলা শেষ|পরের ধাপ|আবার খেলো|গেমে ফিরে যাও|▶ বিজ্ঞাপন দেখো · +১৮ সেকেন্ড|বিজ্ঞাপন নেই|থামানো|চালিয়ে যাও',
+ur:'مرحلہ|کودیں|کک|کپتان|پالک|گول!|مخالف کا گول!|تیار!|سنہری گول!|آپ جیت گئے!|میچ ختم|اگلا مرحلہ|دوبارہ کھیلیں|گیمز پر واپس|▶ اشتہار دیکھیں · +18 سیکنڈ|اشتہار دستیاب نہیں|رکا ہوا|جاری رکھیں'};
+const EN=ROWS.en.split('|'),ROW=(ROWS[LANG]||ROWS.en).split('|');
+const text=Object.fromEntries(K.map((k,i)=>[k,ROW[i]||EN[i]]));
+document.documentElement.lang=ROWS[LANG]?LANG:'en';['stage','jump','kick','power'].forEach(k=>$(k+'-label').textContent=text[k]);$('away-name').textContent=text.away;
 let level=Math.max(1,Math.min(2147483647,Number(localStorage.getItem('level'))||1)),world=newWorld(level),view=null,sound=C?.settings.sound||0,stopped=false,paused=false,adBusy=false,boostUsed=false,clubRewarded=false,flashUntil=0,acc=0,last=0,raf=0;
 const held=new Set(),pointers=new Map(),buttons=[...document.querySelectorAll('[data-key]')];let armed=false;const snd={};let music=null;
 const base='../volley/assets/sounds/';

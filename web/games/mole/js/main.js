@@ -388,7 +388,7 @@ async function boot() {
         window.__scene = s;
         $('tools').hidden = false;
         if(window.Club?.enabled){
-          window.Club.bind({sound:m=>{save.settings.musicOff=m>=1;save.settings.muted=m===2;audio.applyVolumes();save.touch();},unlock:()=>audio.unlock(),pause,resume:()=>{if(s.state==='pause')back()},status:()=>({sound:audio.soundState,state:s.state,three:!!s.club3d,outfit:s.club3d?.hero?.outfit})});save.settings.lang=window.Club.settings.language==='tr'?'tr':'en';
+          window.Club.bind({sound:m=>{save.settings.musicOff=m>=1;save.settings.muted=m===2;audio.applyVolumes();save.touch();},unlock:()=>audio.unlock(),pause,resume:()=>{if(s.state==='pause')back()},status:()=>({sound:audio.soundState,state:s.state,three:!!s.club3d,outfit:s.club3d?.hero?.outfit})});save.settings.lang=(window.Club.settings.language||"en");
           loadRig().then(async()=>{await loc.setLanguage(save.settings.lang);words();const three=new Mole3D(s,document.getElementById('board'));s.club3d=three;s.start(save.unlocked);window.Club.ready();}).catch(e=>window.Club.error(e));
         }else display('menu');
         ads.init(audio);

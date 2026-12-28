@@ -839,7 +839,7 @@ class Course extends Phaser.Scene {
     bind();
     if(window.Club?.enabled){
       window.Club.bind({sound:m=>{audio.mode=m;save('sound',m);if(audio.music)audio.music.gain.value=m?0:.22;if(audio.fx)audio.fx.gain.value=m===2?0:1;},unlock:()=>audio.init(),pause:()=>{if(mode==='play')pause()},resume:()=>{if(mode==='pause')pause()},status:()=>({sound:audio.mode,state:mode,three:!!v.club3d,outfit:v.club3d?.player?.outfit})});
-      select(window.Club.settings.language==='tr'?'tr':'en');
+      select((window.Club.settings.language||"en"));
       loadRig().then(()=>{v.club3d=new Golf3D(W,Hs,{pose:moverPose,moverGeom,zoneShape});startCourse(Math.max(0,Math.min(3,unlocked-1)));window.Club.ready()}).catch(e=>window.Club.error(e));
     }
     ads.init(audio);

@@ -17,6 +17,9 @@ export const LANGUAGES = [
   { code: 'ar', name: 'العربية', flag: '🇸🇦', rtl: true },
   { code: 'it', name: 'Italiano', flag: '🇮🇹' },
   { code: 'ur', name: 'اردو', flag: '🇵🇰', rtl: true },
+  { code: 'vi', name: 'Tiếng Việt', flag: '🇻🇳' },
+  { code: 'zh', name: '简体中文', flag: '🇨🇳' },
+  { code: 'bn', name: 'বাংলা', flag: '🇧🇩' },
 ];
 
 export const LANG_CODES = LANGUAGES.map((l) => l.code);

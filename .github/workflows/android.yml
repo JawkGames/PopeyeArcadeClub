@@ -1,0 +1,115 @@
+name: Android Derle
+
+on:
+  push:
+    branches: [mobil]   # Android yalnız "mobil" dalına gönderilince derlenir (main:mobil)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    name: Android (APK + AAB)
+    runs-on: ubuntu-latest
+    env:
+      KEYSTORE_BASE64: ${{ secrets.UPLOAD_KEYSTORE_BASE64 }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Paketleri kur
+        run: |
+          npm ci
+          python3 -m pip install pillow
+
+      - name: Yayın denetimi (test reklam kimliği yok)
+        run: |
+          if grep -rq "ca-app-pub-3940256099942544" web src; then echo "Test reklam kimliği bulundu, AAB alınmaz"; exit 1; fi
+
+      - name: Android projesini oluştur
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > $RUNNER_TEMP/upload.jks
+            echo "KEYSTORE_PATH=$RUNNER_TEMP/upload.jks" >> $GITHUB_ENV
+            export KEYSTORE_PATH=$RUNNER_TEMP/upload.jks
+          fi
+          npm run prepare:android
+          python3 tools/android_icons.py android android/app/src/main/res
+
+      - name: Test APK derle
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+
+      - name: Yayın AAB derle (R8 + kaynak küçültme)
+        working-directory: android
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD }}
+          KEY_ALIAS: upload
+          KEY_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD }}
+        run: ./gradlew bundleRelease --no-daemon
+
+      - name: Dosyaları hazırla
+        run: |
+          V=$(node -p "require('./package.json').version")
+          mkdir -p cikti
+          cp android/app/build/outputs/apk/debug/app-debug.apk cikti/popeye-arcade-club-v$V-test.apk
+          cp android/app/build/outputs/bundle/release/app-release.aab cikti/popeye-arcade-club-v$V.aab
+          M=$(find android/app/build/outputs/mapping -name mapping.txt | head -1)
+          if [ -n "$M" ]; then cp "$M" cikti/mapping.txt; fi
+          if unzip -l cikti/*.aab | grep -q "META-INF/.*\.RSA"; then echo "AAB imzalı" | tee -a "$GITHUB_STEP_SUMMARY"; else echo "AAB İMZASIZ (UPLOAD_KEYSTORE_BASE64 yok)" | tee -a "$GITHUB_STEP_SUMMARY"; fi
+
+      - name: Son sürüm sayfasına yükle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(node -p "require('./package.json').version")
+          gh release delete son --yes --cleanup-tag || true
+          gh release create son cikti/* --title "v$V (#${{ github.run_number }})" --notes "Otomatik derleme #${{ github.run_number }}" --latest
+
+      # ── Google Play'e otomatik yükleme (JawkGames ortak adımı: tüm oyunlarda birebir aynı) ──
+      # Anahtarsız Google girişi (Workload Identity: Google Cloud jawk-play, hizmet hesabı github-play).
+      # İmzalı AAB üretim kanalına TASLAK gider; incelemeye gönderme Play Console'dan elle yapılır.
+      # Paket adı AAB'nin kendisinden okunur. Play'de hiç sürümü olmayan yeni oyunun ilk AAB'si elle yüklenir.
+      - name: Play yükleme hazırlığı
+        id: play
+        env:
+          KS: ${{ secrets.UPLOAD_KEYSTORE_BASE64 }}
+        run: |
+          AAB=$(find . -path ./node_modules -prune -o -path '*/outputs/bundle/*elease*/*.aab' -print | head -1)
+          if [ -z "$AAB" ] || [ -z "$KS" ]; then echo "Play'e yükleme atlandı: imzalı AAB yok (bu depoda UPLOAD_KEYSTORE_BASE64 tanımlı mı?)" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          curl -fsSL -o "$RUNNER_TEMP/bundletool.jar" https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar
+          PAKET=$(java -jar "$RUNNER_TEMP/bundletool.jar" dump manifest --bundle "$AAB" --xpath /manifest/@package)
+          MAP=$(find . -path ./node_modules -prune -o -path '*/outputs/mapping/*elease*/mapping.txt' -print | head -1)
+          { echo "aab=$AAB"; echo "paket=$PAKET"; echo "mapping=$MAP"; } >> "$GITHUB_OUTPUT"
+          echo "Play'e taslak olarak yüklenecek: $PAKET" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Google girişi (anahtarsız)
+        id: gauth
+        if: steps.play.outputs.aab != ''
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/1039130156976/locations/global/workloadIdentityPools/github/providers/jawkgames
+          service_account: github-play@jawk-play.iam.gserviceaccount.com
+      - name: Google Play'e yükle (üretim, taslak)
+        if: steps.play.outputs.aab != ''
+        continue-on-error: true
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJson: ${{ steps.gauth.outputs.credentials_file_path }}
+          packageName: ${{ steps.play.outputs.paket }}
+          releaseFiles: ${{ steps.play.outputs.aab }}
+          tracks: production
+          status: draft
+          mappingFile: ${{ steps.play.outputs.mapping }}
