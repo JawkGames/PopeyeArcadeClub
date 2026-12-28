@@ -147,7 +147,7 @@ const KICK_T = 0.1;
 function takeShot(angle, power) {
   const g = game;
   if (power <= 0) return;
-  g.kick = { t: KICK_T, d: KICK_T, angle, power };
+  g.kick = { t: KICK_T, d: KICK_T, angle, power, wait: g.kickReady === false }; // wait until Popeye stands behind the ball
   g.phase = 'kick';
   g.aim = null;
   pose('swing', 0.9);
@@ -757,8 +757,8 @@ function update(dt) {
     cam.z = g.zoom;
     if (k >= 1) g.phase = 'aim';
   } else if (g.phase === 'kick') {
-    g.kick.t -= dt;
-    if (g.kick.t <= 0) kickShot(g.kick.angle, g.kick.power);
+    if (g.kick.wait) g.kick.wait = g.kickReady === false;
+    else if ((g.kick.t -= dt) <= 0) kickShot(g.kick.angle, g.kick.power);
   } else if (g.phase === 'roll') {
     acc += dt;
     while (acc >= C.step) {
