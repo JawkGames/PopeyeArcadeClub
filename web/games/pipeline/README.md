@@ -28,3 +28,6 @@ Development: npm ci, npm test, npm run build, npm run check (CHROME_PATH), npx c
 - HUD shows how close the water is to the drain (%), plus moves. Spinach fixes the next wrong pipe on a pump→drain route. Stars use the shortest rotation count to the drain (`pathMin`).
 - No stage starts already solved. Stages 0–29 are unchanged; from stage 30 the generator lengthens the cheapest pump→drain route gradually (average ~14 rotations at 30–60, ~16 at 60–120, ~19 from 200 on). Stages remain endless.
 - How-to tip 2 rewritten in all 16 languages. Node check: stages 0–1199 winnable, none starts won.
+
+## v1.2.1 — crash fix
+- v1.2.0 named its new route helpers `Vx`/`Wx`, which the minified bundle already uses for three.js constants (`Vx=0`, `Wx=1007`); the later `var` assignment replaced the functions, so starting a stage threw "Vx is not a function". Helpers renamed to `pfYol`/`pfRota`.
