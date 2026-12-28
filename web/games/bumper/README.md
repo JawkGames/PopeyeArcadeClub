@@ -8,3 +8,9 @@ Development: npm ci, npm test, npm run build, npm run check (CHROME_PATH), npx c
 - Ses ayarı: müzik + efekt → yalnız efekt → sessiz → ilk durum. Seçim kayıtlıdır. Arka plana geçince, odak kaybolunca veya tam ekran reklamdayken ses üretilmez.
 - **AAB almadan önce** tüm oyun içi arayüz, öğretici, mesaj ve açıklamalar şu 16 dile çevrilip test edilecek: en-US, tr-TR, es-ES, fr-FR, de-DE, pt-BR, ru-RU, id, vi, ja-JP, zh-CN, ko-KR, hi-IN, ar, bn-BD, ur. Bu güncellemede çeviri yapılmadı. Dil seçimi açılır liste; mevcut İngilizce/Türkçe korunur. Popeye adı değişmez.
 - Sesler mevcut projedeki özgün prosedürel efekt ve müzik kodudur (`src/audio.js`); yeni ses/görsel varlığı eklenmedi. Mağaza yayını veya AAB işlemi yapılmadı.
+
+## v1.1.0 — Tersane geliştirmeleri (yalnız koleksiyonda)
+- `main.js` bu sürümden itibaren koleksiyonda doğrudan düzenlenir; `tools/visual-deltas` listesinden çıkarıldı (delta zaten uygulanmıştı).
+- Bölüm ilk kez kazanılınca 3 (şampiyon bölümünde 4) rastgele geliştirme kartı: Motor, Vuruş gücü, Ağır gövde, Dümen, Ispanak gücü, Ispanak dolabı, Şok dalgası, Can simidi, Ek yakıt, Kombo ekibi, Yük anlaşması. Birini seç ya da ödüllü reklamla hepsini al. Kayıt: `up` (seviyeler), `ug` (ödül verilmiş bölümler; tekrar oynayınca yeniden verilmez).
+- Denge: rakip seviyesi `T = bölüm + 0.5 × (toplam geliştirme − bölüm)`; ağırlık `1 + T×0.022`, kovalama `2.6 + T×0.07`, rakibin bize çarpınca ek itmesi `0.15 + T×0.03`. Fazla geliştirme alınırsa rakipler farkın yarısı kadar güçlenir.
+- Yeni: 2. dünyadan kırmızı burunlu çarpıcılar (titreyip hücum eder), 3. dünyadan ağır römorkörler, şampiyon da hücum eder; suda ıspanak sandıkları; art arda ring dışı kombosu.

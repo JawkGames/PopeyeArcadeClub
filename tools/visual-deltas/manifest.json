@@ -63,13 +63,6 @@
     "delta_sha256": "281bca1b1a953fa25ff8155c8a8bd405e32c11662cfc6e3165d50c8f14d5bdea"
   },
   {
-    "path": "web/games/bumper/main.js",
-    "delta": "bumper.bsdiff",
-    "base_sha256": "74af50862039beb209999643f23c14813e04f9dd013f65b8cbde05f7c4dccc7c",
-    "target_sha256": "f465f9ece0287865361ce8495a50a80da96f11f1cd103388a342c0bca2d77f19",
-    "delta_sha256": "f80e94f37cac03ae8784b0094508855712688ebeb95cbf4b5e6def91101cc368"
-  },
-  {
     "path": "web/games/crane/main.js",
     "delta": "crane.bsdiff",
     "base_sha256": "2f83db388e2c8b2d796ef4dd4437383290a90ad5d0117be21e201646af23f6ab",
