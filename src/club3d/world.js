@@ -212,7 +212,10 @@ export class Snake3D extends Board3D{
  this.items.spinach=can(this.dynamic,11,25);this.items.coin=coin(this.dynamic,13);this.items.buoy=buoy(this.dynamic,14);
  }
  pool(arr,i,create){while(arr.length<=i)arr.push(create());return arr[i]}
- draw(dt){let s=this.origin;if(!s.spec)return;this.sync();if(this.level!==s.spec)this.build(s);let a=s.state==='play'?Math.min(1,s.stepT/s.spec.step):1,pts=s.snake.map(k=>s.lerpPos(k,a));if(pts.length){let p=pts[0];heroAt(this.hero,p.x,2,p.y*Z,'run',s.dir===2?-1:1,dt,s.power);this.hero.root.rotation.y=[PI/2,PI, -PI/2,0][s.dir]-.3}
+ // Head faces the movement direction. Model forward is +z; DIRS: 0 right(+x), 1 down(+z), 2 left(-x), 3 up(-z).
+ // The rig's inner turn group adds its own run yaw (hero.yaw), so the root cancels it; short-arc smoothing on turns.
+ faceTo(dir,dt){const want=[PI/2,0,-PI/2,PI][dir]??0;if(this.face==null)this.face=want;let d=want-this.face;d=Math.atan2(Math.sin(d),Math.cos(d));this.face+=d*Math.min(1,dt*20);this.hero.root.rotation.y=this.face-this.hero.yaw}
+ draw(dt){let s=this.origin;if(!s.spec)return;this.sync();if(this.level!==s.spec){this.build(s);this.face=null}let a=s.state==='play'?Math.min(1,s.stepT/s.spec.step):1,pts=s.snake.map(k=>s.lerpPos(k,a));if(pts.length){let p=pts[0];heroAt(this.hero,p.x,2,p.y*Z,'run',1,dt,s.power);this.faceTo(s.dir,dt)}
  this.barrels.forEach(o=>o.visible=false);this.links.forEach(o=>o.visible=false);
  for(let i=1;i<pts.length;i++){let p=pts[i],q=pts[i-1],o=this.pool(this.barrels,i-1,()=>barrel(this.dynamic,16,25));o.visible=true;o.position.set(p.x,1,p.y*Z);o.rotation.y=(Math.abs(p.x-q.x)<Math.abs(p.y-q.y)?PI/2:0);let l=this.pool(this.links,i-1,()=>box(this.dynamic,0,0,0,3,3,1,M.brass));l.visible=true;updateBeam(l,pt(p.x,p.y,12),pt(q.x,q.y,12),3)}
  for(const kind of ['spinach','coin','buoy']){const data=kind==='spinach'?s.food:s[kind],o=this.items[kind];o.visible=!!data;if(data){let p=s.at(data.x,data.y);o.position.set(p.x,1,p.y*Z);if(kind==='coin')o.rotation.y+=dt*4}}

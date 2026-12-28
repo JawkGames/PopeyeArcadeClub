@@ -56,3 +56,6 @@ Rafting'de Popeye artık botta ayakta değil, arka oturakta oturup iki küreği 
 
 ## v0.7.3 — Boru Bulmacası v1.2.0
 Bölüm su gidere ulaşınca biter (bütün boruları doldurma şartı kalktı). 30. bölümden sonra pompa-gider yolu kademeli uzar. Koleksiyonda 20 oyunun hepsi kendi giriş menüsü olmadan direkt açılır (`window.Club` + `Club.ready()`); oyun klasörlerindeki kendi menüleri yalnız tek başına açılan sayfada görünür.
+
+## v0.7.5 — Yılan: Popeye gittiği yöne bakar
+Yılan oyununda baştaki Popeye dört yönün hepsinde tam gittiği yöne bakarak yürür (`src/club3d/world.js` `Snake3D.faceTo`). Model ileri ekseni +z; karakterin koşu pozundaki iç dönüşü (`hero.yaw`) kökte düşülür, dönüşlerde kısa yoldan yumuşak döner. Ortak `models.bin` değişmedi. `web/club3d` `npm run build:3d` ile yeniden üretildi.
