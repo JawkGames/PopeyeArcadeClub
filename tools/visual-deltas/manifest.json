@@ -42,13 +42,6 @@
     "delta_sha256": "05471ba5aa1ed418cff135bdf2a967956c8fe7d3ecbb842db552c5f1236b44de"
   },
   {
-    "path": "web/games/rapids/main.js",
-    "delta": "rapids.bsdiff",
-    "base_sha256": "f48b39254ff1d79289dbb31840730f1173f1d807bffb658f0604d0d2830110e4",
-    "target_sha256": "2b53708fe67451eb104dcc0990e0f75580959301e5a5dcee469c85dee1d95213",
-    "delta_sha256": "6b3f1770f85c18c737c9ca8407d472dddf2c12488c24555fcf0d07e74b238b6e"
-  },
-  {
     "path": "web/games/kite/main.js",
     "delta": "kite.bsdiff",
     "base_sha256": "b92a2f35015bfd774b74d81e78f882e576b516df9cd14e082b7fce2b82a147b1",

@@ -50,3 +50,6 @@ Kafa Topu ve Voleybol'daki rakip tek ortak karakterdir: `src/club3d/athlete.js` 
 - Muhafız yalnız önünü görür (fener açıkken 4-6, kapalıyken 2 kare; arkası kör). Görünce durup döner (tepki süresi), sonra dünya ile artan sınırlı adım (4-8) kovalar; kaybedince son gördüğü yere gider, sonra yoluna döner ve kısa süre kimseyi görmez.
 - Boşluk / ıspanak artık tüm muhafızları dondurmaz: yalnız arkası dönük ve en çok 2 kare yakındaki muhafızı birkaç saniye (8 sn, dünya ile 4,5 sn'ye iner) etkisizleştirir. Uygun muhafız yoksa ıspanak harcanmaz, düğme pasif kalır. Muhafızın önünde bakış yönünü gösteren soluk ışık dilimi var.
 - `lantern` visual-delta satırı kaldırıldı (main.js doğrudan güncel).
+
+## v0.7.3 — Rafting: oturan kürekçi
+Rafting'de Popeye artık botta ayakta değil, arka oturakta oturup iki küreği iki eliyle sırayla (sağ-sol) çeker. Kürekler bot kenarındaki pirinç ıskarmozlardan geçer, sapı Popeye'nin elinde durur (her karede el konumundan hesaplanır). Hızlanınca çekiş hızlanır, frende geri çeker, dönülen yönün tersindeki kürek daha geniş çeker, çarpınca geriye sarsılır. Ortak `models.bin` değişmedi; poz yalnız `web/games/rapids/main.js` içindeki "row" durumudur. Bu yüzden `rapids` visual-delta satırı kaldırıldı.
