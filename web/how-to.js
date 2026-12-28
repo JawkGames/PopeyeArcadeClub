@@ -13,7 +13,7 @@ export default {
  mole:{tr:'Fıçıların içinden çıkan hedefleri zamanında vur; tehlikeli nesnelere dokunma.',en:'Hit targets as they pop out of the barrels, but avoid dangerous objects.'},
  bumper:{tr:'Tekneni yönlendir; rakipleri çarpıştırırken sınırları ve tehlikeleri gözet.',en:'Steer your boat, bump rivals and stay away from hazards.'},
  crane:{tr:'Vinci hareket ettir, renkli kargoyu al ve aynı renkteki alana bırak; yığınlarda önce üstteki kargo alınır.',en:'Move the crane, pick up each colored crate and drop it into the bay of the same color; in piles the top crate comes first.'},
- lantern:{tr:'Fenerinle labirenti keşfet; hedeflere ulaş ve güvenli çıkışı bul.',en:'Explore the maze with your lantern, reach targets and locate the exit.'},
+ lantern:{tr:'Labirentte pusulaları topla ve çıkışı bul. Muhafızlar 2-3 noktalı sabit bir yolda gidip gelir ve yalnız önlerini görür; seni görürse birkaç adım kovalar. Arkalarından yaklaş, Boşluk (ıspanak) ile etkisizleştir; önden işe yaramaz. Z feneri açıp kapatır.',en:'Collect the compass relics and find the exit. Sentries walk back and forth on a fixed 2–3 point route and only see what is in front of them; if one spots you it chases a few steps. Sneak up behind one and press Space (spinach) to knock it out; it does not work from the front. Z toggles the lantern.'},
  mirror:{tr:'Aynaları döndür, ışığı hedeflere ulaştırarak bulmacayı çöz.',en:'Rotate the mirrors to direct the beam toward its targets.'},
  switch:{tr:'Anahtarları doğru sırada kullan ve yolları açarak çıkışa ulaş.',en:'Use switches in the right order, open the paths and reach the exit.'},
  pipeline:{tr:'Boru parçalarını döndür, sızıntısız bir akış oluştur.',en:'Rotate the pipe pieces and create a continuous leak-free flow.'},

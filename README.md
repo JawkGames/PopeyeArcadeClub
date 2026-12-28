@@ -43,3 +43,10 @@ Sabit pompa/gider boruları altın halkalı; sabit boruya dokununca açıklama �
 ## v0.7.3 — Rakip karakter: Kaptan
 
 Kafa Topu ve Voleybol'daki rakip tek ortak karakterdir: `src/club3d/athlete.js` (`new Athlete({kit})`). Eklemli 3D gövde (kalça, diz, ayak bileği, omuz, dirsek, bilek), sakallı yüz, kırpılan göz kapakları, koşu / zıplama / vole / smaç / manşet / sevinç / üzüntü pozları. Kıyafet `KITS` tablosundan gelir: `football` (forma, numara, şort, tozluk, krampon, kaptan pazubendi), `volley` (atlet, şort, dizlik, spor ayakkabı, saç bandı, bileklik). Yeni kıyafet = `KITS`'e yeni satır.
+
+## v0.7.4 — Fenerli Labirent oynanış düzeltmesi
+- Zemin titremesi giderildi: alt kaidenin üst yüzü karolarla aynı yükseklikteydi (iki yüzey üst üste, z-fighting); kaide aşağı alındı, güneş gölgesine `normalBias` eklendi.
+- Muhafızlar 2-3 noktalı sabit devriye yolunda gidip gelir (1-2. dünya 2 nokta, sonrası 3), uç noktada kısa durur. Yol başlangıca en az 6 kare uzakta kurulur; ilk 2,5 sn kimseyi görmezler.
+- Muhafız yalnız önünü görür (fener açıkken 4-6, kapalıyken 2 kare; arkası kör). Görünce durup döner (tepki süresi), sonra dünya ile artan sınırlı adım (4-8) kovalar; kaybedince son gördüğü yere gider, sonra yoluna döner ve kısa süre kimseyi görmez.
+- Boşluk / ıspanak artık tüm muhafızları dondurmaz: yalnız arkası dönük ve en çok 2 kare yakındaki muhafızı birkaç saniye (8 sn, dünya ile 4,5 sn'ye iner) etkisizleştirir. Uygun muhafız yoksa ıspanak harcanmaz, düğme pasif kalır. Muhafızın önünde bakış yönünü gösteren soluk ışık dilimi var.
+- `lantern` visual-delta satırı kaldırıldı (main.js doğrudan güncel).
