@@ -33,3 +33,6 @@ Ortak altın hesabı `web/economy.js`: başarıyla kazanılmış altın tüm oyu
 ## v0.7 — Direkt açılış, ev onayı
 
 Katalogda oyuna dokununca ara ekran (OYNA kartı) gösterilmez, oyun direkt yüklenir. Oyundaki üst ev düğmesi (ve duraklatma panelindeki Oyunlar) oyunu duraklatıp ortak evet/hayır sorusu açar: Evet `assets/ui/home.webp`, Hayır `assets/ui/close.webp`; Hayır ya da Esc oyunu kaldığı yerden sürdürür. Yükleme sırasındaki İptal ve tarayıcı geri tuşu sormadan çıkar. Tik (onay) simgesi koleksiyonda yok.
+
+## v0.7.1 — Şapka oturuşu
+Ortak `models.bin` (15 3D oyunun `assets/` kopyası + `club3d` bunu billiards'tan okur) içinde `hat_sailor` düğümü kafa grubunda 0.1 birim yukarı alındı (`p:[0,0.1,0]`): denizci şapkası kafanın arka üstüne basıktı, kel kafa şapkayı delip görünüyordu. Diğer şapkalar (kaptan, lodos, kask) kafayı tam örtüyor, değişmedi.

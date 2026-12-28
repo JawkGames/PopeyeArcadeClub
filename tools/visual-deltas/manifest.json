@@ -1,12 +1,5 @@
 [
   {
-    "path": "web/games/billiards/main.js",
-    "delta": "billiards.bsdiff",
-    "base_sha256": "950f33aff3dea5786ea45adc4253319abc335b04aee3acdb31574af3bfbcbcac",
-    "target_sha256": "930dfe7cc8e9cdd016dd07d0deb9e7f05cebba887a0005795423ee06c1a908d8",
-    "delta_sha256": "b6c068ed40e9ebca8011c4392054364a08053bbc869d049e293ebb05baa58a4f"
-  },
-  {
     "path": "web/games/bowling/main.js",
     "delta": "bowling.bsdiff",
     "base_sha256": "d3e0738612161990ebebe620cf686f4de69aa73996f96f1993f7a73c43d41620",
