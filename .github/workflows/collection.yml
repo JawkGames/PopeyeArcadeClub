@@ -22,7 +22,9 @@ on:
       - 'tools/visual-deltas/**'
       - 'tools/apply_visual_deltas.py'
       - 'tools/economy.test.mjs'
+      - 'tools/daily.test.mjs'
       - 'web/economy.js'
+      - 'web/daily-game.js'
       - 'web/how-to.js'
       - 'web/style.css'
       - 'web/assets/ui/**'
@@ -43,7 +45,7 @@ jobs:
       - name: Build shared three-dimensional renderer
         run: npm run build:3d && npm run build:ads
       - name: Verify shared Android AdMob broker
-        run: npm run test:ads && npm run test:economy && node tools/headball-test.mjs
+        run: npm run test:ads && npm run test:economy && npm run test:daily && node tools/headball-test.mjs
       - name: One-time source refresh before source repositories become private
         if: github.ref_name == 'club-ads' && !contains(github.event.head_commit.message, '[vendor-ready]')
         run: python3 tools/import_games.py

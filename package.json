@@ -1,6 +1,6 @@
 {
   "name": "popeye-arcade-club",
-  "version": "0.7.0",
+  "version": "0.9.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,7 +10,8 @@
     "build:ads": "esbuild src/ads/runtime.js --bundle --minify --format=esm --target=es2020 --outfile=web/club-ads.js",
     "test:ads": "node --test tools/ads.test.mjs",
     "prepare:android": "node scripts/prepare-android.mjs",
-    "test:economy": "node --test tools/economy.test.mjs"
+    "test:economy": "node --test tools/economy.test.mjs",
+    "test:daily": "node --test tools/daily.test.mjs"
   },
   "dependencies": {
     "@capacitor/core": "^8.0.0",

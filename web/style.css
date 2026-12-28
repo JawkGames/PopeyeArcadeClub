@@ -45,3 +45,21 @@
 
 /* v0.7 ortak çıkış onayı: ev düğmesi evet/hayır sorar (ev = evet, çarpı = hayır). */
 #exit-confirm{z-index:9}#exit-confirm article{grid-template-columns:1fr!important}#exit-confirm article>*{grid-column:1!important}.confirm-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+/* v0.9 Günün oyunu: kilitli kartlar, günün oyunu ışığı, ışık turu (reveal) ve kilit penceresi. */
+.today-chip{margin:8px auto 0;display:inline-block;border:2px solid #ffd35a;background:linear-gradient(#fff6c4,#ffd96a);color:#5a3a06;font-weight:800;font-size:.82rem;border-radius:100px;padding:6px 14px;box-shadow:0 2px #c99420;max-width:94%}
+.game-card .lock-tag{position:absolute;left:8px;top:8px;z-index:2;font-size:.66rem;font-weight:900;letter-spacing:.03em;padding:3px 8px;border-radius:100px;background:#15527ad9;color:#fff;pointer-events:none}
+.game-card.locked .card-art img{filter:saturate(.35) brightness(.78) drop-shadow(0 4px 5px #1c39582a)}
+.game-card.locked .lock-tag{background:#3a2a1ee0}
+.game-card.daily-pick{border-color:#ffd23f;box-shadow:0 5px #c48c12,0 0 0 3px #ffe58a,0 0 22px 6px #ffd23f99;animation:dgGlow 1.8s ease-in-out infinite}
+.game-card.daily-pick .lock-tag{background:linear-gradient(#ffe26a,#f4b21c);color:#4b2c00}
+@keyframes dgGlow{50%{box-shadow:0 5px #c48c12,0 0 0 3px #fff1b8,0 0 34px 12px #ffd23fcc}}
+.club-reveal{width:min(520px,96vw);text-align:center}.club-reveal header{justify-content:center}.reveal-sub{font-weight:800;color:#15527a;margin:0 0 8px}
+.reveal-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:4px 0 10px}
+.reveal-cell{position:relative;border-radius:14px;background:#f9fbef;border:2px solid #9fd2da;aspect-ratio:1;padding:3px;transition:transform .08s,box-shadow .08s,filter .08s;filter:brightness(.62) saturate(.6)}
+.reveal-cell img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.reveal-cell.lit{filter:none;transform:scale(1.12);z-index:1;border-color:#ffd23f;box-shadow:0 0 0 3px #ffe58a,0 0 20px 8px #ffd23fcc}
+.reveal-cell.won{animation:dgWon .7s ease-in-out infinite alternate}
+@keyframes dgWon{to{transform:scale(1.22);box-shadow:0 0 0 4px #fff1b8,0 0 34px 14px #ffd23f}}
+.reveal-result{display:grid;gap:8px;justify-items:center}.reveal-result strong{font-family:Lilita,sans-serif;font-size:clamp(1.4rem,6vw,2rem);color:#15527a}.reveal-result p{margin:0;font-weight:700;font-size:.85rem}
+.club-lock #lock-art{width:120px;height:120px;object-fit:contain;filter:saturate(.5)}.club-lock p{font-weight:700;margin:6px 0}#lock-status{min-height:1.2em;color:#a33}.club-lock .action-wide{margin-top:6px}
+@media(orientation:landscape) and (max-height:480px){.reveal-grid{grid-template-columns:repeat(10,minmax(0,1fr))}.club-lock #lock-art{width:70px;height:70px}}

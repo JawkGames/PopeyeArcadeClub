@@ -31,6 +31,9 @@ def main():
         page.goto(url,wait_until='domcontentloaded');page.locator('#intro').wait_for(state='visible',timeout=30000)
         assert page.locator('#meter').get_attribute('aria-valuenow')=='100'
         page.locator('#enter').click();assert page.locator('.game-card').count()==20
+        # Günün oyunu ışık turu açılışta bir kez gösterilir; bitince kapat.
+        page.locator('#reveal-close').wait_for(state='visible',timeout=15000);page.locator('#reveal-close').click()
+        assert page.locator('.game-card.daily-pick').count()==1 and page.locator('.game-card.locked').count()==19
         page.locator('#gift-open').click();page.locator('#daily-free').click();assert page.locator('#gold-count').inner_text()=='120';assert page.locator('#daily-free').is_disabled();page.locator('#daily-close').click()
         page.locator('#shop-open').click();page.locator('#wardrobe-preview canvas').wait_for(state='visible',timeout=30000)
         assert page.locator('#shop-grid .shop-card').count()==4
@@ -51,6 +54,8 @@ def main():
                 if g['orientation']=='landscape':page.set_viewport_size({'width':844,'height':390})
                 else: page.set_viewport_size({'width':390,'height':844})
                 page.locator(f'[data-game={id}]').click()
+                # Kilitli oyun: tarayıcıda reklam yok, 'Reklam izle' hemen açar.
+                if page.locator('#lock').is_visible():page.locator('#lock-watch').click()
                 assert page.locator('#game-intro').is_hidden(),'game must open directly'
                 page.locator('#game-loading').wait_for(state='hidden',timeout=30000)
                 f=page.frame_locator('iframe')
