@@ -63,13 +63,6 @@
     "delta_sha256": "281bca1b1a953fa25ff8155c8a8bd405e32c11662cfc6e3165d50c8f14d5bdea"
   },
   {
-    "path": "web/games/crane/main.js",
-    "delta": "crane.bsdiff",
-    "base_sha256": "2f83db388e2c8b2d796ef4dd4437383290a90ad5d0117be21e201646af23f6ab",
-    "target_sha256": "f296bd7a8e8503f5cc811f3aba7599aa46f59993913c4df85e9f7a18bb228041",
-    "delta_sha256": "1714b1f7781d5c856e11a3f30e462be9445ad1203a5f1e1a3c16fbeca52ae07f"
-  },
-  {
     "path": "web/games/lantern/main.js",
     "delta": "lantern.bsdiff",
     "base_sha256": "cd0c13f9c8f310eb7748757b271c2a5a89fd0b3c4f62f47c7cce094fa88f074f",

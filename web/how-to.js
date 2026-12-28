@@ -12,7 +12,7 @@ export default {
  pinball:{tr:'Paletlere zamanında basarak topu oyunda tut ve hedeflerden puan kazan.',en:'Time the flippers to keep the ball in play and score from the targets.'},
  mole:{tr:'Fıçıların içinden çıkan hedefleri zamanında vur; tehlikeli nesnelere dokunma.',en:'Hit targets as they pop out of the barrels, but avoid dangerous objects.'},
  bumper:{tr:'Tekneni yönlendir; rakipleri çarpıştırırken sınırları ve tehlikeleri gözet.',en:'Steer your boat, bump rivals and stay away from hazards.'},
- crane:{tr:'Vinci hareket ettir, yükü al ve doğru noktaya bırak.',en:'Move the crane, pick up cargo and deliver it to the matching spot.'},
+ crane:{tr:'Vinci hareket ettir, renkli kargoyu al ve aynı renkteki alana bırak; yığınlarda önce üstteki kargo alınır.',en:'Move the crane, pick up each colored crate and drop it into the bay of the same color; in piles the top crate comes first.'},
  lantern:{tr:'Fenerinle labirenti keşfet; hedeflere ulaş ve güvenli çıkışı bul.',en:'Explore the maze with your lantern, reach targets and locate the exit.'},
  mirror:{tr:'Aynaları döndür, ışığı hedeflere ulaştırarak bulmacayı çöz.',en:'Rotate the mirrors to direct the beam toward its targets.'},
  switch:{tr:'Anahtarları doğru sırada kullan ve yolları açarak çıkışa ulaş.',en:'Use switches in the right order, open the paths and reach the exit.'},
