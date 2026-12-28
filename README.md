@@ -36,3 +36,6 @@ Katalogda oyuna dokununca ara ekran (OYNA kartı) gösterilmez, oyun direkt yük
 
 ## v0.7.1 — Şapka oturuşu
 Ortak `models.bin` (15 3D oyunun `assets/` kopyası + `club3d` bunu billiards'tan okur) içinde `hat_sailor` düğümü kafa grubunda 0.1 birim yukarı alındı (`p:[0,0.1,0]`): denizci şapkası kafanın arka üstüne basıktı, kel kafa şapkayı delip görünüyordu. Diğer şapkalar (kaptan, lodos, kask) kafayı tam örtüyor, değişmedi.
+
+## v0.7.2 — Boru Bulmacası v1.1.1
+Sabit pompa/gider boruları altın halkalı; sabit boruya dokununca açıklama çıkar, su gidere ulaşınca gider borusu maviye döner ve "sızıntıları kapat, bütün borular mavi olsun" uyarısı gösterilir. Kurallar ve bölümler aynı (sonsuz). `pipeline` visual-delta satırı kaldırıldı (main.js doğrudan güncel).

@@ -17,3 +17,8 @@ Development: npm ci, npm test, npm run build, npm run check (CHROME_PATH), npx c
 ## Code verification
 
 `npm test`: campaign/regression, no-ad endless witnesses, deterministic level properties, economy/save/reward limits, and languages. `npm run build`: rebuilds committed browser bundle. `npm run check:ui`: automated portrait geometry, entrypoint menu and web-test reward sanity (no real ads); `npm run check` remains existing gameplay smoke. `node tools/standalone.mjs`: local offline HTML embeds font and models.
+
+## v1.1.1 — Arcade Club: clearer end pipes and drain
+- Bug report: water reached the last (drain) pipe but the stage did not end and that pipe would not turn. Cause: the pump and drain pipes are fixed (locked in their correct direction); the drain pipe is often a T whose third arm leaked into an unconnected neighbour, and the stage needs every pipe blue with no leaks. The drain connector stayed orange, so it looked like the water stopped there.
+- Fixed pump/drain pipes now carry a gold ring with bolts; tapping one shows "this end pipe is fixed, close its leak from the neighbour". The drain connector turns blue when water reaches the drain, and a toast says to close the red leaks and fill every pipe (with connected/total count). Leak drops are larger. How-to tip 2 explains the rule (EN/TR; other languages keep the old tip).
+- Rules, levels, saves unchanged. Node check: stages 0–1999 all solvable from the stored solution, end pipes locked in the solved direction, no stage starts solved; stages are endless.

@@ -75,12 +75,5 @@
     "base_sha256": "115a0bc800814b3e2b47b61456c0276771d3917fbc753542ddd5036e876752ac",
     "target_sha256": "ea20a9232cc163a8ce5c5a2a22be50c049375f393c2502d84db2ef0e9eaf9e52",
     "delta_sha256": "8d363b33af7ecaa59a1c7bbd5ca84f4b9a627ebc8ccdc795cdb0ceec45567cfd"
-  },
-  {
-    "path": "web/games/pipeline/main.js",
-    "delta": "pipeline.bsdiff",
-    "base_sha256": "801d07e6ae48836fdda48301f41c61e9fc0289c69a3d38e4756ac09b51caa3c5",
-    "target_sha256": "ee652cc075f8f7972f0dcd4deb8e549cc7df3870df8fc1343dfa389bcf34d9c4",
-    "delta_sha256": "d1e157a3aa16090f2bc5f4dedbdf2345316962b34fb672c62f3dbb52eeedb6b7"
   }
 ]
